@@ -224,6 +224,43 @@ for title, a, NMAX, J, n_odd in SLOPES:
     print("   ceil(j q_n/p_n) = ceil(j/x) for every 1 <= j < p_n, "
           "and differs at j = p_n exactly for n odd")
 
+# ---------------------------------------------------------------------------
+# 7. The bounds retained in section 5, at x = [0;3bar], where a_n >= 4 fails.
+#    They rest on Proposition 3.6 (slope-free) and on the estimate (9), and the
+#    point is that (9) survives here with the SAME constant 7/2.
+# ---------------------------------------------------------------------------
+print("\nSection 5: the retained bounds at x = [0;3bar]  (a_n >= 4 fails here)")
+print("-" * 78)
+a = cf_periodic([3], 20)
+p, q = convergents(a)
+lo, hi = slope_bracket(p, q)
+C_HI = F(63093, 100000)                     # 0.63092 < log_3 2 < 0.63093
+chk(all(F(p[m], q[m]) <= F(1, 3) for m in range(1, 12)),
+    "every p_n/q_n <= 1/3 at [0;3bar]")
+chk(F(1, 3) < C_HI, "1/3 < log_3 2, so n_0(x) = 0 there")
+# delta_m <= 17/25 for m >= 1:  H^25 >= 2^(25 q - 17)
+for m in range(1, 10):
+    H = 2 ** q[m] - 3 ** p[m]
+    chk(H <= 2 ** q[m] and H ** 25 >= 2 ** (25 * q[m] - 17),
+        f"delta_m in [0,17/25] at [0;3bar], m={m}")
+    chk(H % 3 != 0, f"3 does not divide H_m at [0;3bar], m={m}")
+for n in range(0, 8):
+    S, Q = p[n] + p[n + 1], q[n] + q[n + 1]
+    E = interval_mul((S - hi * Q, S - lo * Q), (L_LO, L_HI))
+    dlo, dhi = (F(1), F(1) + F(17, 25)) if n == 0 else (F(0), F(34, 25))
+    tot = (F(-1) + dlo - L_HI + E[0], F(-1) + dhi - L_LO + E[1])
+    chk(abs(tot[0]) < F(7, 2) and abs(tot[1]) < F(7, 2),
+        f"(9) holds with the same 7/2 at [0;3bar], n={n}")
+    chk(F(-328, 100) <= tot[0] and tot[1] <= F(-21, 100),
+        f"(9) in [-3.28,-0.21] at [0;3bar], n={n}")
+    chk(dterm(p, q, n + 1) < dterm(p, q, n),
+        f"d_(n+1) < d_n at [0;3bar], n={n}")
+    if n < 4:
+        print(f"     n={n}: log2 d_n + D(q_n+q_(n+1)) in "
+              f"[{float(tot[0]):+.4f}, {float(tot[1]):+.4f}]")
+print("   so the lower bound mu_pm >= D(1+lambda) keeps both of its inputs here;")
+print("   Proposition 3.11 is what fails, needing D >= 3/5 and q_(n+1) >= 4 q_n.")
+
 print()
 if inconclusive:
     print("INCONCLUSIVE (not counted as passes); close them with --deep:")

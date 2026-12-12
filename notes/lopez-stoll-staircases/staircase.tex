@@ -126,14 +126,15 @@ statement does not touch: given one staircase value, how well can rationals appr
 \emph{from below}, and how well \emph{from above}? These two exponents can differ, and
 one of them can be infinite while the other is finite. The headline case is
 Example~\ref{ex:main}; the general statement is Theorem~\ref{thm:parity}.
-Appendix~\ref{app:twoplaces} records a corollary of the same identities at the prime
-$3$: one sequence of endpoints approximates $F^{*}(x)$ in $\R$ and a $3$-adic number
-$y_3\in\Z_3$ at once, with the product of the two errors computed exactly.
+For the same rational endpoints, Appendix~\ref{app:twoplaces} gives an exact product
+identity for consecutive endpoints and an asymptotic product formula for the errors at
+the real and $3$-adic limits.
 
-A word on scope. Everything here concerns \emph{real} numbers attached to mechanical
-words. The $2$-adic values $\Phi(v)$ are different numbers, in a different completion of
-$\Q$, and no statement below bears on them or on the Collatz conjecture; see
-Remark~\ref{rem:2adic}.
+A word on scope. Sections \ref{sec:intro}--\ref{sec:question} concern \emph{real}
+numbers attached to mechanical words; Appendix~\ref{app:twoplaces} adds one $3$-adic
+number, $y_3\in\Z_3$, and nothing further. The $2$-adic values $\Phi(v)$ are different
+numbers again, in a different completion of $\Q$, and no statement below bears on them or
+on the Collatz conjecture; see Remark~\ref{rem:2adic}.
 
 \section{The two staircases as Hecke--Mahler series}\label{sec:identities}
 
@@ -974,39 +975,26 @@ $D=1-x\lb=0.5201119681\ldots$, which is below $3/5$. Since all ratios $q_{n+1}/q
 tend to $\lambda$, the endpoints still give the lower bound $\mu_{\pm}\ge D(1+\lambda)$
 on both sides, numerically $2.2379251050\ldots$; and an argument of the shape of
 Proposition~\ref{prop:cubic}, run with the next endpoint instead of the cubic bound,
-gives $\mu\le1+\lambda/(D(1+\lambda)-1)=3.6679930992\ldots$. The two bounds do not meet,
+gives $\mu\le1+\lambda/(D(1+\lambda)-1)=3.6679930992\ldots$.
+
+Both inputs for the lower bound do survive at this slope.
+Proposition~\ref{prop:signgen} assumes nothing about the partial quotients, and here
+$n_0(x)=0$ because every $p_n/q_n\le\tfrac13<c$; and the estimate \eqref{eq:dsize} holds
+with the same constant $\tfrac72$, since $p_n/q_n\le\tfrac13$ gives
+$3^{p_n}2^{-q_n}\le2^{-(1-\lb/3)q_n}\le2^{-1.41}<\tfrac38$ for $n\ge1$, hence
+$\delta_n\le0.68$ there, while $|E|\le\lb(\tfrac13+\tfrac1{10})<0.69$; the signed error of
+\eqref{eq:dsize} therefore lies in $[-3.28,-0.21]$. What fails under $a=3$ is
+Proposition~\ref{prop:cubic}, whose proof uses both $D\ge\tfrac35$ and
+$q_{n+1}\ge4q_n$ --- which is why the upper bound just quoted has to be of a different
+shape, and why it is quoted as a sketch.
+
+The two bounds do not meet,
 because $\lambda>(D(1+\lambda)-1)^{2}$; the first value of $\lambda$ at which they do meet
 is $3.9778668799\ldots$. Now $\lambda([0;\overline3])=3.3027756377\ldots$ falls short of
 that, while $\lambda([0;\overline4])=2+\sqrt5$ clears it. So $[0;\overline3]$
 is the first slope of constant type at which the exact exponent --- let alone its two
 one-sided refinements --- is left open by these arguments.
 
-Three facts about this slope are provable and sharpen the question; write
-$\tau:=D(1+\lambda)$ for the candidate value and $y=F^{*}([0;\overline3])$.
-
-\emph{(i) Each endpoint is an ordinary convergent of $y$.} By Legendre's criterion it
-suffices that $|y-r_n|<1/(2V_n^{2})$, and $|y-r_n|\le d_n$ by
-Proposition~\ref{prop:signgen}. Using $d_n\le2^{7/2}2^{-D(q_n+q_{n+1})}$ and
-$V_n\le2^{q_n+1}$, the criterion holds as soon as
-$q_n\bigl(D(1+q_{n+1}/q_n)-2\bigr)>13/2$; here $D(1+q_{n+1}/q_n)-2\ge4D-2=0.0804\ldots$
-and $q_4=109$, so it holds for every $n\ge4$.
-
-\emph{(ii) Its index has the parity of $n$.} A convergent $A_k/B_k$ of $y$ lies below $y$
-for $k$ even and above for $k$ odd, and $r_n$ lies below for $n$ even and above for $n$
-odd by Proposition~\ref{prop:signgen}.
-
-\emph{(iii) Consecutive endpoints are never consecutive convergents, and the convergents
-omitted between them have continuant exactly $3^{\,p_n+p_{n+1}-1}$.} Consecutive
-convergents have adjacent determinant $\pm1$, whereas \eqref{eq:LS2021} gives
-$3^{\,p_n+p_{n+1}-1}>1$ for $n\ge1$; and if $r_n=A_j/B_j$, $r_{n+1}=A_k/B_k$ then
-$|A_kB_j-A_jB_k|=K(a_{j+2},\dots,a_k)$, the continuant of the omitted partial quotients.
-
-So the question is entirely about the omitted convergents. The determinant pins the first
-of them, $B_{j+1}\asymp V_n^{\tau-1}$, which is only a restatement of the quality of $r_n$;
-it constrains the \emph{product} of the remaining ratios but not the largest one. In
-particular the upper bound $1+\lambda/(\tau-1)$ is attained only if some gap contains
-exactly one omitted convergent, that is, only if a partial quotient of $y$ equals exactly
-$3^{\,p_n+p_{n+1}-1}$.
 
 \appendix
 \section{The same rational approximants at the real and \texorpdfstring{$3$}{3}-adic places}
@@ -1155,7 +1143,8 @@ above a fixed prime at once; nothing from \cite{OAItensor} is used here.
 
 \section*{Verification}
 
-The numerical assertions above are reproduced by three standard-library Python~3 scripts.
+The numerical assertions above are reproduced by four standard-library Python~3 scripts,
+all four of which accompany this version.
 Every comparison that decides something is an exact integer or rational comparison;
 \code{Decimal} is used only to print, and wherever an irrational quantity has to be
 compared the scripts use a certified rational bracket and assert that the bracket decides
@@ -1172,12 +1161,12 @@ never counted as a pass.
 \begin{center}\small
 \begin{tabular}{lll}
 \hline
-script & covers & checks\\
+script & covers & checks (default)\\
 \hline
 \code{verify\_identities.py} & \S\ref{sec:identities}: Theorems~\ref{thm:A}--\ref{thm:B}, hypotheses & 42\,559\\
 \code{verify\_exponents.py} & \S\ref{sec:onesided}: endpoints, signs, exponents, tables & 329\\
 \code{verify\_reflection.py} & \S\ref{ss:BB}: \eqref{eq:BBid}, the sides, \cite[(1.5)]{BB93} & 87\,972\\
-\code{verify\_two\_places.py} & Lemma~\ref{lem:sizes} and Appendix~\ref{app:twoplaces} & 310\\
+\code{verify\_two\_places.py} & Lemma~\ref{lem:sizes}, \S\ref{sec:question}, Appendix~\ref{app:twoplaces} & 354\\
 \hline
 \end{tabular}
 \end{center}
@@ -1189,12 +1178,23 @@ formulas \eqref{eq:rn}, and compares the two; it checks \eqref{eq:v3r} at both p
 $n$, the exact identity \eqref{eq:exactprod}, and \eqref{eq:limprod} with
 $|F^{*}(x)-r_n|$ enclosed from the defining series alone. It also rebuilds the enclosure
 \eqref{eq:dsize} as an exact rational interval out of the ranges used in the proof of
-Lemma~\ref{lem:sizes}, for $n=0$ as well as $n\ge1$.
+Lemma~\ref{lem:sizes}, for $n=0$ as well as $n\ge1$, and does the same at
+$x=[0;\overline3]$, confirming that \eqref{eq:dsize} holds there with the same constant
+$\tfrac72$, as \S\ref{sec:question} asserts.
 
 \noindent
-Run them with \code{sh scripts/run\_all.sh}. The second and fourth scripts accept
-\code{--deep}, which raises the precision ceiling until every containment closes
-(\code{331/331} and \code{317/317} checks respectively, no inconclusive brackets). Source, this PDF and the scripts are at
+Run them with \code{sh scripts/run\_all.sh}, which invokes all four. The counts in the
+table are the default runs: $42\,559$, $329$, $87\,972$ and $354$ checks, with two
+inconclusive containments in the second script and seven in the fourth. The second and
+fourth accept \code{--deep}, which raises the precision ceiling until every containment
+closes: \code{331/331} and \code{361/361} checks, no inconclusive brackets. The first and
+third have no \code{--deep} mode and are unchanged by it.
+
+\noindent
+The four scripts, \code{lsmath.py} and \code{run\_all.sh} that accompany \emph{this
+version} are the ones these counts refer to; the copy in the repository below may lag
+behind it, and in particular an earlier \code{run\_all.sh} there invokes only the first
+three. Source, this PDF and the scripts are at
 \begin{center}\small
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/collatz-two-block-occupation}}\\
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{/tree/main/notes/lopez-stoll-staircases}}

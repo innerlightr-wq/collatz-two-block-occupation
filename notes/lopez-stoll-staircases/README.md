@@ -78,7 +78,7 @@ sh scripts/run_all.sh
 | [`scripts/verify_identities.py`](scripts/verify_identities.py) | the two Hecke–Mahler identities and the hypotheses invoked | 42,559 |
 | [`scripts/verify_exponents.py`](scripts/verify_exponents.py) | endpoints, reduced denominators, signs, one-sided exponents, the tables | 329 |
 | [`scripts/verify_reflection.py`](scripts/verify_reflection.py) | the Borwein–Borwein identity, the side bookkeeping, and their (1.5) | 87,972 |
-| [`scripts/verify_two_places.py`](scripts/verify_two_places.py) | Lemma 3.4, and Appendix A at the prime 3 | 310 |
+| [`scripts/verify_two_places.py`](scripts/verify_two_places.py) | Lemma 3.4, the §5 bounds at `[0;3bar]`, and Appendix A at the prime 3 | 354 |
 
 `scripts/lsmath.py` holds the shared helpers. Expected final line of each script is
 `N/N checks passed`.
@@ -95,13 +95,18 @@ as a pass:
 
 ```bash
 python3 scripts/verify_exponents.py  --deep    # raises the ceiling; 331/331, none inconclusive
-python3 scripts/verify_two_places.py --deep    # likewise; 317/317, none inconclusive
+python3 scripts/verify_two_places.py --deep    # likewise; 361/361, none inconclusive
 ```
 
 `verify_two_places.py` takes nothing on trust from Appendix A: it recomputes `y_3` modulo
 `3^700` from the ceiling series, with every ceiling certified by the rational bracket for
 `x`, recomputes the endpoints from their own formulas, and compares the two. It exercises
-both parities of `n` and includes the hand-checkable row `r_1 = 1/26`.
+both parities of `n` and includes the hand-checkable row `r_1 = 1/26`. It also rebuilds the
+size estimate (9) as an exact rational interval, at `[0;4bar]`-type slopes and at
+`[0;3bar]`, where `a_n >= 4` fails but (9) still holds with the same constant `7/2`.
+
+`run_all.sh` invokes all four scripts. The scripts bundled with this version are the ones
+the counts above refer to.
 
 ## Building the paper
 
