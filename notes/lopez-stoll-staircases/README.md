@@ -5,9 +5,11 @@
 
 **Paper: [`staircase.pdf`](staircase.pdf)** — source: [`staircase.tex`](staircase.tex)
 
+- Zenodo (same version): [10.5281/zenodo.25136860](https://doi.org/10.5281/zenodo.25136860)
+- Hexagon Math submission: `hexagon:2612.01479` (awaiting moderation)
+
 This note is a **separate work** from the occupation note in the root of this
-repository. It is not archived and has **no DOI**; one will be added here if and
-when it is deposited.
+repository, with its own identifiers above.
 
 ## What it does
 

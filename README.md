@@ -26,7 +26,7 @@ differs.
 
 **[`notes/lopez-stoll-staircases/`](notes/lopez-stoll-staircases/)** —
 *Transcendence and one-sided rational approximation on the López–Stoll staircases*
-(Elias De Jesús, 12 pages, December 2026):
+(Elias De Jesús, 17 pages, December 2026):
 **[PDF](notes/lopez-stoll-staircases/staircase.pdf)** ·
 [source](notes/lopez-stoll-staircases/staircase.tex) ·
 [verification scripts](notes/lopez-stoll-staircases/scripts).
@@ -35,9 +35,11 @@ It identifies both real López–Stoll staircases with Hecke–Mahler series, wh
 their transcendence question of 2009, and computes the two *one-sided* irrationality
 exponents of `F*(x)`; for `x = [0;4,4,5,4,6,4,7,...]` the value is Liouville from below
 while admitting the exact finite exponent `5(1 - x log_2 3) = 3.1303303514...` from
-above. **This is a separate work with its own verification package; it is not archived
-and has no DOI.** It does not supersede or modify the occupation note above, whose
-citation and DOI are unchanged.
+above. **This is a separate work with its own verification package and its own
+identifiers:** Zenodo [10.5281/zenodo.25136860](https://doi.org/10.5281/zenodo.25136860)
+for this same version, and Hexagon Math submission `hexagon:2612.01479`, awaiting
+moderation. It does not supersede or modify the occupation note above, whose citation
+and DOI are unchanged.
 
 Among the 64 residue classes mod 64, exactly two carry the aligned six-step
 parity blocks `A = 111100` and `B = 111010`, namely 15 and 7, and on those
