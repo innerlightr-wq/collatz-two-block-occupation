@@ -152,3 +152,35 @@ def fstar_bracket(p, q, lo, hi, J, n_odd):
 def log2(fr):
     """log_2 of a positive Fraction, as a Decimal."""
     return (Decimal(fr.numerator).ln() - Decimal(fr.denominator).ln()) / LN2
+
+
+def Tterm(p, q, n):
+    """T_n = 2^{q_n} / 3^{p_n}; note H_n = 3^{p_n}(T_n - 1) and
+       d_n = 1 / (6 (T_n - 1)(T_{n+1} - 1))."""
+    return F(2 ** q[n], 3 ** p[n])
+
+
+def error_bracket(p, q, lo, hi, r, n_odd, target, J0=400, Jcap=30000):
+    """Exact rational enclosure of the ACTUAL error |F*(x) - r|, computed from
+    the defining series of F*(x) alone and never from the d_n identity.
+
+    The precision J is doubled until the enclosure decides the side of r and is
+    narrower than `target`, or until the cap Jcap is reached.  Returns
+    (E_lo, E_hi, J, side, tight) with side in {"below", "above", "undecided"}
+    -- "below" meaning r < F*(x) -- and tight = (E_hi - E_lo <= target).
+    """
+    J = J0
+    while True:
+        ylo, yhi = fstar_bracket(p, q, lo, hi, J, n_odd)
+        if r < ylo:
+            E_lo, E_hi, side = ylo - r, yhi - r, "below"
+        elif r > yhi:
+            E_lo, E_hi, side = r - yhi, r - ylo, "above"
+        else:
+            E_lo = E_hi = None
+            side = "undecided"
+        if side != "undecided" and E_hi - E_lo <= target:
+            return E_lo, E_hi, J, side, True
+        if J >= Jcap:
+            return E_lo, E_hi, J, side, False
+        J = min(2 * J, Jcap)

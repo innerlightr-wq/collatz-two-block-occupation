@@ -427,17 +427,95 @@ for $n\ge1$ by \eqref{eq:Dbig} and $q_n\ge4$; so $3^{p_n}/2^{q_n}\le2^{-2.4}<1/5
 $\log_2 H_n=q_n+\log_2(1-3^{p_n}2^{-q_n})\in[q_n-\tfrac13,q_n]$. Hence
 $\log_2 V_n\in[q_n-\tfrac13,q_n]$ for $n$ even and $\log_2 V_n\in[q_n+\tfrac23,q_n+1]$ for
 $n$ odd, so $|\log_2 V_n-q_n|\le1$; for $n=0$, $V_0=H_0=1$ and $\log_2V_0=0=q_0-1$.
-For \eqref{eq:dsize},
-$\log_2 d_n=(p_n+p_{n+1})\lb-1-\log_2 H_n-\log_2 H_{n+1}$, while
-$|p_n-xq_n|<1/q_{n+1}\le\tfrac14$ gives
-$|(p_n+p_{n+1})\lb-x(q_n+q_{n+1})\lb|\le\tfrac12\lb<0.8$. Collecting,
-the error is at most $1+\tfrac13+\tfrac13+0.8<\tfrac72$ for $n\ge1$; for $n=0$ use
-$\log_2 H_0=0=q_0-1$, which costs at most $1$ more and still leaves the bound below
-$\tfrac72$.
+
+For \eqref{eq:dsize}, write $\theta_m:=\log_2 H_m-q_m$, so that
+$\theta_m\in[-\tfrac13,0]$ for $m\ge1$ and $\theta_0=-1$, and
+$e:=\bigl(p_n+p_{n+1}-x(q_n+q_{n+1})\bigr)\lb$. Taking $\log_2$ in the definition
+\eqref{eq:rn} of $d_n$ --- and keeping the $-1$ in the exponent of $3$, which contributes
+a term $-\lb$ ---
+\[
+  \log_2 d_n=(p_n+p_{n+1}-1)\lb-1-\log_2 H_n-\log_2 H_{n+1}
+            =-D\,(q_n+q_{n+1})+e-\lb-1-\theta_n-\theta_{n+1},
+\]
+because $x\lb=1-D$. Since $|p_m-xq_m|<1/q_{m+1}$ we have
+$|e|\le\lb\,(1/q_{n+1}+1/q_{n+2})$.
+
+For $n\ge1$: $q_{n+1}\ge17$ and $q_{n+2}\ge72$, so $|e|\le\lb(\tfrac1{17}+\tfrac1{72})<0.12$,
+while $-\theta_n-\theta_{n+1}\in[0,\tfrac23]$. Hence
+$e-\lb-1-\theta_n-\theta_{n+1}\in[-0.12-\lb-1,\;0.12-\lb-1+\tfrac23]\subset[-2.71,-1.79]$.
+
+For $n=0$: $\theta_0=-1$, so the quantity is $e-\lb-\theta_1$ with
+$|e|\le\lb(\tfrac14+\tfrac1{17})<0.49$ and $-\theta_1\in[0,\tfrac13]$, hence it lies in
+$[-2.08,-0.76]$.
+
+In both cases its modulus is below $\tfrac{11}{4}$, so \eqref{eq:dsize} holds with room to
+spare; we state it with $\tfrac72$ because that is the constant carried through
+Proposition~\ref{prop:cubic}.
 \end{proof}
 
+\begin{lemma}[the ratio identity]\label{lem:ratio}
+Put $T_n:=2^{q_n}/3^{p_n}$, so that $H_n=3^{p_n}(T_n-1)$. Then
+\begin{equation}\label{eq:dT}
+  d_n=\frac{1}{6\,(T_n-1)(T_{n+1}-1)},
+  \qquad
+  \frac{d_{n+1}}{d_n}=\frac{T_n-1}{T_{n+2}-1},
+  \qquad
+  T_{n+2}=T_n\,T_{n+1}^{\,a_{n+2}} .
+\end{equation}
+In particular $0<d_{n+1}<d_n$ if and only if $T_n>1$ and $T_{n+1}>1$, that is, if and only
+if $p_n/q_n<c$ and $p_{n+1}/q_{n+1}<c$.
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:rn},
+$d_n=3^{\,p_n+p_{n+1}-1}/\bigl(2\cdot3^{p_n}(T_n-1)\cdot3^{p_{n+1}}(T_{n+1}-1)\bigr)$, and the
+powers of $3$ cancel to leave $3^{-1}/\bigl(2(T_n-1)(T_{n+1}-1)\bigr)$, which is the first
+identity. Dividing the identity at $n+1$ by the one at $n$ gives the second. The third is
+$q_{n+2}=a_{n+2}q_{n+1}+q_n$ and $p_{n+2}=a_{n+2}p_{n+1}+p_n$ read in the exponents. For the
+last sentence, $T_m>1\iff2^{q_m}>3^{p_m}\iff p_m/q_m<\log_3 2=c$; if $T_n,T_{n+1}>1$ then
+$d_n>0$ and $T_{n+2}=T_nT_{n+1}^{a_{n+2}}>T_n$ because $a_{n+2}\ge1$, so
+$d_{n+1}/d_n<1$; and conversely $d_n>0$ forces $T_n,T_{n+1}$ to be on the same side of $1$,
+while $d_{n+1}>0$ forces $T_{n+1},T_{n+2}$ to be, so all three exceed $1$ as soon as one does
+and $a_{n+2}\ge1$.
+\end{proof}
+
+\begin{proposition}[the sides, at every slope]\label{prop:signgen}
+Let $x\in(0,c)$ be \emph{any} irrational, with convergents $p_n/q_n$, and let $n_0=n_0(x)$
+be the least index with $p_m/q_m<c$ for every $m\ge n_0$; it is finite because
+$p_m/q_m\to x<c$. Then for every $n\ge n_0$,
+\[
+  d_n>d_{n+1}>0,\qquad (-1)^n\bigl(y-r_n\bigr)>0,\qquad
+  d_n-d_{n+1}\le|y-r_n|\le d_n .
+\]
+Every sufficiently late endpoint of even index therefore lies strictly below $F^{*}(x)$,
+and every sufficiently late one of odd index strictly above it. No hypothesis on the
+partial quotients of $x$ is used.
+\end{proposition}
+
+\begin{proof}
+For $n\ge n_0$ all of $T_n,T_{n+1},T_{n+2}$ exceed $1$, so Lemma~\ref{lem:ratio} gives
+$0<d_{n+1}<d_n$. By \eqref{eq:LS2021}, $y-r_n=\sum_{j\ge n}(-1)^{j}d_j$ is then an
+alternating series with strictly decreasing positive terms tending to $0$, so its sign is
+that of its first term, $(-1)^{n}$, and its modulus lies between $d_n-d_{n+1}$ and $d_n$.
+\end{proof}
+
+\begin{remark}\label{rem:where4}
+Proposition~\ref{prop:signgen} is the strongest directional statement the endpoint identity
+supports, and it is uniform in the slope: the parity of the index decides the side at every
+irrational $x\in(0,c)$, with only the threshold $n_0(x)$ depending on $x$. The hypothesis
+$a_n\ge4$ of \eqref{eq:hyp} is \emph{not} used here. It is used twice, and only twice, in
+what follows: to get $D>3/5$, which is what makes the cubic separation of
+Proposition~\ref{prop:cubic} work, and to get $5D>3$, which is what makes the endpoints beat
+that separation. Both are needed for the \emph{exact exponents} of
+Theorem~\ref{thm:parity}, neither for the sides. A separate point of bookkeeping: the parity
+convention is the one fixed by \cite[(16)]{LS09} --- even index the bare value
+$F^{*}(p_n/q_n)$, odd index the value corrected by $g'$ --- and the sign law is stated for
+that convention.
+\end{remark}
+
 \begin{proposition}[signs and enclosure]\label{prop:sign}
-Under \eqref{eq:hyp}, $d_{n+1}<d_n$ for every $n\ge0$, and consequently
+Under \eqref{eq:hyp} one has $n_0(x)=0$, so $d_{n+1}<d_n$ for every $n\ge0$ ---
+indeed $d_{n+1}/d_n\le2^{-2.6}$ --- and consequently
 \[
   (-1)^{n}\bigl(y-r_n\bigr)>0
   \qquad\text{and}\qquad
@@ -448,35 +526,59 @@ index strictly above, and no endpoint serves both sides.
 \end{proposition}
 
 \begin{proof}
-From \eqref{eq:LS2021}, $y-r_n=\sum_{j\ge n}(-1)^{j}d_j$. By \eqref{eq:dsize},
-$\log_2(d_{n+1}/d_n)\le-D(q_{n+2}-q_n)+7$. Hypothesis~\eqref{eq:hyp} gives
-$q_{n+2}=a_{n+2}q_{n+1}+q_n\ge4(4q_n+q_{n-1})+q_n\ge17q_n$, so $q_{n+2}-q_n\ge16q_n\ge16$,
-and by \eqref{eq:Dbig} the right side is at most $-0.6\cdot16+7=-2.6<0$. So $(d_n)$ is
-strictly decreasing and the tail is an alternating series with decreasing terms; its sign
-is that of its first term, $(-1)^{n}$, and its modulus lies between $d_n-d_{n+1}$ and
-$d_n$.
+Under \eqref{eq:hyp} every convergent satisfies $p_n/q_n\le1/a_1\le1/4<c$, so $n_0(x)=0$
+and Proposition~\ref{prop:signgen} applies from the start. For the quantitative rate used
+later, \eqref{eq:dsize} gives $\log_2(d_{n+1}/d_n)\le-D(q_{n+2}-q_n)+7$, while
+\eqref{eq:hyp} gives $q_{n+2}=a_{n+2}q_{n+1}+q_n\ge4(4q_n+q_{n-1})+q_n\ge17q_n$, so
+$q_{n+2}-q_n\ge16q_n\ge16$ and by \eqref{eq:Dbig} the right side is at most
+$-0.6\cdot16+7=-2.6<0$; thus $d_{n+1}/d_n\le2^{-2.6}$ for every $n\ge0$.
 \end{proof}
 
 \begin{proposition}[the exponent at an endpoint]\label{prop:en}
-Put $e_n:=-\log|y-r_n|/\log V_n$. Then
+For $n\ge1$ one has $V_n>1$; put
 \[
-  e_n=D\Bigl(1+\frac{q_{n+1}}{q_n}\Bigr)+\varepsilon_n,
+  e_n:=\frac{-\log|y-r_n|}{\log V_n}\qquad(n\ge1).
 \]
-where $\varepsilon_n\to0$ along any subsequence on which $q_{n+1}/q_n$ stays bounded, and
-$e_n\to\infty$ along any subsequence on which $q_{n+1}/q_n\to\infty$. In particular
-$e_n\ge 5D>3$ for all large $n$.
+Then $e_n=D\bigl(1+q_{n+1}/q_n\bigr)+\varepsilon_n$, where $\varepsilon_n\to0$ along any
+subsequence on which $q_{n+1}/q_n$ stays bounded, and $e_n\to\infty$ along any
+subsequence on which $q_{n+1}/q_n\to\infty$. Moreover
+\[
+  e_n\ \ge\ 5D\ >\ 3\qquad\text{for every }n\ge3 .
+\]
 \end{proposition}
 
 \begin{proof}
-By Proposition~\ref{prop:sign} and \eqref{eq:dsize},
-$-\log_2|y-r_n|=D(q_n+q_{n+1})+O(1)$ with an absolute implied constant (the loss from
-$d_n-d_{n+1}$ to $d_n$ is at most the $2.6$ bits of the previous proof), and by
-Lemma~\ref{lem:sizes} $\log_2 V_n=q_n+O(1)$. Hence
-$e_n=\bigl(D(1+R_n)q_n+O(1)\bigr)/\bigl(q_n+O(1)\bigr)$ with $R_n=q_{n+1}/q_n\ge4$. If
-$R_n$ is bounded this is $D(1+R_n)+O(1/q_n)$; if $R_n\to\infty$ then $e_n/(D(1+R_n))\to1$
-and both sides tend to $\infty$. Finally $R_n\ge a_{n+1}\ge4$, so $e_n\ge5D+o(1)$, and
+$V_1\ge H_1=2^{a_1}-3\ge13>1$, and $V_n$ increases, so $e_n$ is defined for $n\ge1$.
+By Proposition~\ref{prop:sign}, $d_n-d_{n+1}\le|y-r_n|\le d_n$, and
+$d_{n+1}/d_n\le2^{-2.6}$ by the proof of that proposition, so
+$-\log_2|y-r_n|=-\log_2 d_n+w$ with $0\le w\le-\log_2(1-2^{-2.6})<0.27$. With
+\eqref{eq:dsize} this gives
+\begin{equation}\label{eq:ebook}
+  -\log_2|y-r_n|=D\,(q_n+q_{n+1})+u,\qquad |u|\le\tfrac72+0.27<4,
+\end{equation}
+and by Lemma~\ref{lem:sizes} $\log_2 V_n=q_n+\eta_n$ with $|\eta_n|\le1$. Hence
+$e_n=\bigl(D(1+R_n)q_n+u\bigr)/(q_n+\eta_n)$ with $R_n:=q_{n+1}/q_n\ge4$. If $R_n$ is
+bounded this is $D(1+R_n)+O(1/q_n)$; if $R_n\to\infty$ then $e_n/\bigl(D(1+R_n)\bigr)\to1$
+and both tend to $\infty$.
+
+For the last claim, $e_n\ge5D$ is equivalent to $D(q_n+q_{n+1})+u\ge5D(q_n+\eta_n)$, that
+is to
+\[
+  D\,(q_{n+1}-4q_n)\ \ge\ 5D\eta_n-u .
+\]
+The right-hand side is at most $5D+4<9$, since $D<1$. For the left-hand side,
+$q_{n+1}-4q_n=(a_{n+1}-4)q_n+q_{n-1}\ge q_{n-1}$ by \eqref{eq:hyp}, so it is at least
+$D\,q_{n-1}\ge\tfrac35 q_{n-1}$ by \eqref{eq:Dbig}. For $n\ge3$ we have
+$q_{n-1}\ge q_2=a_2a_1+1\ge17$, hence the left-hand side is at least $10.2>9$. Finally
 $5D>3$ by \eqref{eq:Dbig}.
 \end{proof}
+
+\begin{remark}\label{rem:qgrow}
+The step $q_{n+1}-4q_n\ge q_{n-1}\to\infty$ is the only place where the \emph{growth} of
+the convergent denominators is used, as opposed to the single inequality $q_{n+1}\ge4q_n$.
+Without it one still gets the liminf form $\liminf_n\bigl(e_n-5D\bigr)\ge0$, which is
+enough for Theorem~\ref{thm:parity} but not for a statement at a named index.
+\end{remark}
 
 \subsection{Every other reduced fraction}
 
@@ -566,9 +668,10 @@ $a+1/(b+x)=1/x$ and the odd-index ones to $b+x$.
 
 \subsection{Worked values}\label{ss:table}
 
-All entries are produced by \code{scripts/verify\_exponents.py} in exact arithmetic;
-$e_n$ is the measured exponent of the $n$th endpoint and the last column is the
-prediction of Proposition~\ref{prop:en}.
+All entries are produced by \code{scripts/verify\_exponents.py}; $e_n$ is the exponent of
+the $n$th endpoint, computed from a certified enclosure of the actual error $|y-r_n|$ and
+certified to the six decimals shown from both ends of that enclosure, and the last column
+is the prediction of Proposition~\ref{prop:en}.
 
 \begin{center}\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{llcccrrr}
@@ -766,6 +869,81 @@ respect that is not a matter of technique: $\Q_2$ carries no order, so no $2$-ad
 argument can distinguish ``from above'' from ``from below''. Proposition~\ref{prop:sign},
 which does, is the step that makes a sided statement possible.
 
+\subsection{The two exponents at one slope}\label{ss:twoexp}
+
+The combinatorics that governs $\mu_{\pm}(F^{*}(x))$ --- the continued fraction of $x$ ---
+also governs the $2$-adic irrationality exponent of the conjugacy value of the same word.
+The two numbers are different, and live in different completions of $\Q$; only their
+exponents are being compared.
+
+For the $2$-adic side we use \cite[Theorem~2.4]{DJ26v4}: for every irrational
+$\gamma\in(0,\log_3 2]$,
+\[
+  \mu_2\bigl(\Phi(c_\gamma)\bigr)=1+\Lambda,\qquad
+  \Lambda:=\limsup_k\frac{q_{k+1}}{q_k},
+\]
+both sides being $+\infty$ exactly when the partial quotients of $\gamma$ are unbounded,
+and the same value being taken by $\Phi(1c_\gamma)$, $\Phi(0c_\gamma)$ and
+$\Phi(\sigma^{m}c_\gamma)$. Here $c_\gamma$ is the characteristic Sturmian word of slope
+$\gamma$ and intercept $0$; the word underlying $F^{*}$ is $m_x=1c_x$
+\cite[Definition~10]{LS09}, which is covered by the last clause. That reference defines
+$\mu_2(\xi)=\sup\{\mu:|\xi-r|_2\le H(r)^{-\mu}\text{ for infinitely many }r\in\Q\cap\Z_2\}$
+with $H(p/q)=\max(|p|,q)$.
+
+\begin{corollary}\label{cor:twoexp}
+Let $x=[0;a_1,a_2,\dots]$ be irrational with every $a_n\ge4$. Then
+\[
+  \mu_{\R}\bigl(F^{*}(x)\bigr)=\bigl(1-x\lb\bigr)\cdot\mu_2\bigl(\Phi(c_x)\bigr),
+\]
+where $\mu_{\R}=\max(\mu_-,\mu_+)$ is the ordinary irrationality exponent; both sides are
+$+\infty$ exactly when the partial quotients of $x$ are unbounded.
+\end{corollary}
+
+\begin{proof}
+A limit superior over all indices is the larger of the limits superior over the even and
+over the odd ones, so Theorem~\ref{thm:parity} gives
+$\mu_{\R}(F^{*}(x))=\max(\mu_-,\mu_+)=D(1+\Lambda)$ with $D=1-x\lb$. Since $a_1\ge4$ forces
+$x<1/4<\log_3 2$, \cite[Theorem~2.4]{DJ26v4} gives $\mu_2(\Phi(c_x))=1+\Lambda$. The two
+height conventions agree in the limit: \cite{DJ26v4} normalises by $H(p/q)=\max(|p|,q)$ and
+Definition~\ref{def:mu} by the denominator alone, and for rationals converging to a fixed
+real number the two differ by a bounded factor, hence by $o(1)$ in the exponent.
+\end{proof}
+
+In plain terms: there is one sequence of good approximations to $F^{*}(x)$, indexed by $n$,
+and the $n$th of them is worth the exponent $D(1+q_{n+1}/q_n)$. The parity of $n$ decides
+which side of $F^{*}(x)$ that approximation falls on, so the two sides simply divide the one
+sequence between them. The two-sided exponent sees only the best member of the whole
+sequence, which is the larger of the two side-wise records; that is why taking the maximum
+of $\mu_-$ and $\mu_+$ restores the full limit superior $\Lambda$, and with it the $2$-adic
+value. The factor $D=1-x\lb$ is the only thing the real place contributes: it is the rate at
+which the terms of the defining series of $F^{*}$ decay against the growth of the
+denominators, and it has no $2$-adic counterpart, where every term is a unit times a power
+of $2$ and no such discount occurs.
+
+\emph{Credits.} The $2$-adic equality is \cite[Theorem~2.4]{DJ26v4}, which in turn rests on
+the estimates of the author's earlier manuscript quoted there; the real equality is
+Theorem~\ref{thm:parity} of the present note; the identification of the underlying word is
+\cite[Definition~10 and Lemma~11]{LS09}. Nothing is deduced here that is not already in one
+of the two theorems; what the corollary adds is that the same $\Lambda$ appears in both,
+with the explicit conversion factor $D$.
+
+\begin{remark}[the formula does not extend to all slopes]\label{rem:scope}
+Take $x=\sqrt2-1=[0;\overline2]$, which lies in $(0,c)$ but has $a_n=2$. There
+$\Lambda=1+\sqrt2$ and \cite[Theorem~2.4]{DJ26v4} still applies, giving
+$\mu_2(\Phi(c_x))=2+\sqrt2=3.4142135624\ldots$, the left endpoint of the spectral gap
+recorded there. But $D=1-(\sqrt2-1)\lb=0.3434870\ldots$ and
+\[
+  D\,(1+\Lambda)=1.1727384\ldots<2\le\mu_{\R}\bigl(F^{*}(x)\bigr),
+\]
+so the right-hand side of Corollary~\ref{cor:twoexp} is \emph{smaller} than any
+irrationality exponent can be, and the identity fails. Nothing is wrong with either input:
+the point is that at $a_n=2$ the endpoint family of \S\ref{sec:onesided} approximates worse
+than the Dirichlet bound, so it no longer controls $\mu_{\R}$, and the real exponent is
+decided by rationals this note says nothing about. The identity of
+Corollary~\ref{cor:twoexp} holds exactly where the endpoints dominate, which under
+\eqref{eq:hyp} is guaranteed by $5D>3$.
+\end{remark}
+
 \subsection{Priority}
 
 We leave priority open. The transcendence of \S\ref{sec:identities} is a specialisation of
@@ -798,12 +976,48 @@ that, while $\lambda([0;\overline4])=2+\sqrt5$ clears it. So $[0;\overline3]$
 is the first slope of constant type at which the exact exponent --- let alone its two
 one-sided refinements --- is left open by these arguments.
 
+Three facts about this slope are provable and sharpen the question; write
+$\tau:=D(1+\lambda)$ for the candidate value and $y=F^{*}([0;\overline3])$.
+
+\emph{(i) Each endpoint is an ordinary convergent of $y$.} By Legendre's criterion it
+suffices that $|y-r_n|<1/(2V_n^{2})$, and $|y-r_n|\le d_n$ by
+Proposition~\ref{prop:signgen}. Using $d_n\le2^{7/2}2^{-D(q_n+q_{n+1})}$ and
+$V_n\le2^{q_n+1}$, the criterion holds as soon as
+$q_n\bigl(D(1+q_{n+1}/q_n)-2\bigr)>13/2$; here $D(1+q_{n+1}/q_n)-2\ge4D-2=0.0804\ldots$
+and $q_4=109$, so it holds for every $n\ge4$.
+
+\emph{(ii) Its index has the parity of $n$.} A convergent $A_k/B_k$ of $y$ lies below $y$
+for $k$ even and above for $k$ odd, and $r_n$ lies below for $n$ even and above for $n$
+odd by Proposition~\ref{prop:signgen}.
+
+\emph{(iii) Consecutive endpoints are never consecutive convergents, and the convergents
+omitted between them have continuant exactly $3^{\,p_n+p_{n+1}-1}$.} Consecutive
+convergents have adjacent determinant $\pm1$, whereas \eqref{eq:LS2021} gives
+$3^{\,p_n+p_{n+1}-1}>1$ for $n\ge1$; and if $r_n=A_j/B_j$, $r_{n+1}=A_k/B_k$ then
+$|A_kB_j-A_jB_k|=K(a_{j+2},\dots,a_k)$, the continuant of the omitted partial quotients.
+
+So the question is entirely about the omitted convergents. The determinant pins the first
+of them, $B_{j+1}\asymp V_n^{\tau-1}$, which is only a restatement of the quality of $r_n$;
+it constrains the \emph{product} of the remaining ratios but not the largest one. In
+particular the upper bound $1+\lambda/(\tau-1)$ is attained only if some gap contains
+exactly one omitted convergent, that is, only if a partial quotient of $y$ equals exactly
+$3^{\,p_n+p_{n+1}-1}$.
+
 \section*{Verification}
 
-The numerical assertions above are reproduced by three standard-library Python~3 scripts,
-with exact integer and rational arithmetic throughout; a certified rational bracket is
-used wherever an irrational quantity must be compared, and every comparison that decides
-something is exact. They need no network access and no third-party package.
+The numerical assertions above are reproduced by three standard-library Python~3 scripts.
+Every comparison that decides something is an exact integer or rational comparison;
+\code{Decimal} is used only to print, and wherever an irrational quantity has to be
+compared the scripts use a certified rational bracket and assert that the bracket decides
+the comparison. In particular the error $|y-r_n|$ of each endpoint is enclosed
+\emph{independently} of the identity \eqref{eq:LS2021} --- from the defining series of
+$F^{*}$ alone, with the precision raised adaptively --- and the enclosure is then tested
+for containment in $[d_n-d_{n+1},d_n]$; each exponent printed in \S\ref{ss:table} is
+certified to its six displayed decimals from \emph{both} ends of that enclosure. Containment
+at the deepest rows of the two alternating slopes needs a bracket narrower than $d_{n+2}$,
+which costs tens of thousands of series terms; those rows are reported as
+\textsc{inconclusive} by default and close under \code{--deep}. An inconclusive bracket is
+never counted as a pass.
 
 \begin{center}\small
 \begin{tabular}{lll}
@@ -811,14 +1025,16 @@ something is exact. They need no network access and no third-party package.
 script & covers & checks\\
 \hline
 \code{verify\_identities.py} & \S\ref{sec:identities}: Theorems~\ref{thm:A}--\ref{thm:B}, hypotheses & 42\,559\\
-\code{verify\_exponents.py} & \S\ref{sec:onesided}: endpoints, signs, exponents, tables & 229\\
+\code{verify\_exponents.py} & \S\ref{sec:onesided}: endpoints, signs, exponents, tables & 329\\
 \code{verify\_reflection.py} & \S\ref{ss:BB}: \eqref{eq:BBid}, the sides, \cite[(1.5)]{BB93} & 87\,972\\
 \hline
 \end{tabular}
 \end{center}
 
 \noindent
-Run them with \code{sh scripts/run\_all.sh}. Source, this PDF and the scripts are at
+Run them with \code{sh scripts/run\_all.sh}; the middle script accepts \code{--deep}, which
+raises the precision ceiling until every containment closes (\code{331/331} checks, no
+inconclusive brackets). Source, this PDF and the scripts are at
 \begin{center}\small
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/collatz-two-block-occupation}}\\
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{/tree/main/notes/lopez-stoll-staircases}}
@@ -862,6 +1078,13 @@ Acta Arith.\ \textbf{209} (2023), 59--90.
 E.~De Jes\'us,
 \emph{Transcendence of the $3x+1$ conjugacy map on Sturmian words}, version 3,
 Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24696048}{doi:10.5281/zenodo.24696048}.
+
+\bibitem{DJ26v4}
+E.~De Jes\'us,
+\emph{Exact $2$-adic irrationality exponents and the Sturmian realizer edge}, version 4,
+2026. Concept record \href{https://doi.org/10.5281/zenodo.24426773}{doi:10.5281/zenodo.24426773}
+(version~4 not yet deposited at the time of writing). Theorem~2.4 is quoted in
+\S\ref{ss:twoexp}.
 
 \bibitem{HH97}
 L.~Halbeisen and N.~Hungerb\"uhler,

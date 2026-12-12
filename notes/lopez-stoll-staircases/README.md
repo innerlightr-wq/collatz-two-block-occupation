@@ -58,7 +58,7 @@ sh scripts/run_all.sh
 | script | covers | checks |
 |---|---|---|
 | [`scripts/verify_identities.py`](scripts/verify_identities.py) | the two Hecke–Mahler identities and the hypotheses invoked | 42,559 |
-| [`scripts/verify_exponents.py`](scripts/verify_exponents.py) | endpoints, reduced denominators, signs, one-sided exponents, the tables | 229 |
+| [`scripts/verify_exponents.py`](scripts/verify_exponents.py) | endpoints, reduced denominators, signs, one-sided exponents, the tables | 329 |
 | [`scripts/verify_reflection.py`](scripts/verify_reflection.py) | the Borwein–Borwein identity, the side bookkeeping, and their (1.5) | 87,972 |
 
 `scripts/lsmath.py` holds the shared helpers. Expected final line of each script is
@@ -66,6 +66,17 @@ sh scripts/run_all.sh
 
 Where an irrational quantity has to be compared, the scripts use a certified rational
 bracket and assert that the bracket decides the comparison; every decision is exact.
+The error `|F*(x) - r_n|` of each endpoint is enclosed **independently** of the identity
+being tested — from the defining series of `F*` alone, with the precision raised
+adaptively — and the enclosure is then tested for containment in `[d_n - d_{n+1}, d_n]`;
+each printed exponent is certified to its six displayed decimals from both ends of that
+enclosure. Containment at the deepest rows of the two alternating slopes needs a bracket
+narrower than `d_{n+2}` and is reported as `INCONCLUSIVE` by default rather than counted
+as a pass:
+
+```bash
+python3 scripts/verify_exponents.py --deep     # raises the ceiling; 331/331, none inconclusive
+```
 
 ## Building the paper
 
