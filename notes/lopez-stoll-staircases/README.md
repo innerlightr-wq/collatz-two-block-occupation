@@ -5,8 +5,8 @@
 
 **Paper: [`staircase.pdf`](staircase.pdf)** — source: [`staircase.tex`](staircase.tex)
 
-- Zenodo (same version): [10.5281/zenodo.25136860](https://doi.org/10.5281/zenodo.25136860)
-- Hexagon Math submission: `hexagon:2612.01479` (awaiting moderation)
+- Published on Hexagon Math on December 12, 2026: [hexagon:2612.01479v1](https://hexagonmath.org/2612.01479v1)
+- Zenodo archive of the same version: [10.5281/zenodo.25136860](https://doi.org/10.5281/zenodo.25136860)
 
 This note is a **separate work** from the occupation note in the root of this
 repository, with its own identifiers above.
