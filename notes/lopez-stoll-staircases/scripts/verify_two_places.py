@@ -22,7 +22,8 @@ Sections:
      against y_3 recomputed from the ceiling series.
   3  Appendix A -- the exact product identity at consecutive endpoints.
   4  Appendix A -- the product at the two limits, inside [1 - d_(n+1)/d_n, 1].
-  5  Example A.4 -- r_1 = 1/26 agrees with y_3 mod 81 and differs mod 243.
+  5  Example A.4 -- the hand-checkable row r_1 = 1/26, which agrees with y_3
+     modulo 81 and differs modulo 243.
   6  The step that identifies the 3-adic limit: ceil(j q_n/p_n) = ceil(j/x).
 """
 import sys
