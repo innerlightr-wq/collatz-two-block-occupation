@@ -1,0 +1,900 @@
+% Transcendence and one-sided rational approximation on the Lopez-Stoll staircases
+% Elias De Jesus, ORCID 0009-0007-0190-9143.
+% Self-contained: pdfLaTeX, standard packages, bibliography inline.
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Transcendence and one-sided rational approximation on the Lopez-Stoll staircases},
+  pdfauthor={Elias De Jesus},
+  pdfsubject={Hecke-Mahler series; one-sided irrationality exponents},
+  pdfkeywords={Hecke-Mahler series, devil's staircase, irrationality exponent,
+               one-sided approximation, Sturmian word, 3x+1 conjugacy map}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Fs}{F^{*}}
+\newcommand{\lb}{\log_2 3}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\repourl}{\href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/\allowbreak collatz-two-block-occupation/\allowbreak tree/main/notes/\allowbreak lopez-stoll-staircases}}}
+
+\title{Transcendence and one-sided rational approximation\\ on the L\'opez--Stoll staircases}
+\author{Elias De Jes\'us\\[2pt]
+\small ORCID \href{https://orcid.org/0009-0007-0190-9143}{0009-0007-0190-9143}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In 2009 L\'opez and Stoll attached to the $3x+1$ conjugacy map two real devil's
+staircases, $F$ on $(\log_3 2,1]$ and $F^{*}$ on $(0,\log_3 2)$, and wrote of the first:
+``It seems that $F$ additionally maps irrationals to transcendental numbers. We have no
+proof.'' We answer that remark by identifying both staircases with Hecke--Mahler series:
+$F(x)=-1-\tfrac16 H_{1/x-1}(\tfrac23,2)$ and $F^{*}(x)=\tfrac16 H_{x}(\tfrac12,3)$, where
+$H_u(z,w)=\sum_{n\ge1}z^{n}\sum_{1\le j\le\lfloor nu\rfloor}w^{j}$. In each case the
+convergence condition is exactly the stated interval, and transcendence at every
+irrational point then follows from Loxton and van der Poorten's 1977 theorem. We then
+study how well rationals approximate a staircase value \emph{from each side}
+separately. For $x=[0;4,4,5,4,6,4,7,4,\dots]$ and $y=F^{*}(x)$ we obtain
+$\mu_-(y)=\infty$ and $\mu_+(y)=5D=3.1303303514\dots$, with $D=1-x\lb$: a real number
+that is Liouville from below and has a finite, explicitly computed exponent from above.
+More generally, for every irrational $x=[0;a_1,a_2,\dots]$ with all $a_n\ge4$ the two
+one-sided exponents are $D$ times $1$ plus the limit superior of $q_{n+1}/q_n$ over the
+even, respectively odd, indices. The proof is elementary given L\'opez--Stoll's
+endpoint identities: the corrected endpoints have exactly computed reduced denominators,
+their signs alternate with the index, and every other reduced fraction $A/B$ satisfies
+$|y-A/B|>2^{-13}B^{-3}$. All numerical statements are reproduced by the exact-arithmetic
+scripts accompanying this note.
+\end{abstract}
+
+\noindent\textbf{Source, PDF and verification scripts:}
+\begin{center}\small
+\href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/collatz-two-block-occupation}}\\
+\href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{/tree/main/notes/lopez-stoll-staircases}}
+\end{center}
+
+\medskip
+\noindent\textbf{MSC 2020.} 11J81, 11J82, 11B83, 11A55. \quad
+\textbf{Keywords.} Hecke--Mahler series; devil's staircase; irrationality exponent;
+one-sided approximation; Sturmian word; $3x+1$ conjugacy map.
+
+\section{Introduction}\label{sec:intro}
+
+Let $T$ be the $3x+1$ map on the $2$-adic integers and let $\Phi$ be the
+Bernstein--Lagarias conjugacy, which sends a parity vector to the $2$-adic integer it
+codes \cite{Bernstein94,BernsteinLagarias96}. L\'opez and Stoll \cite{LS09} computed
+$\Phi$ on mechanical (Sturmian) words of intercept $0$ and, in their \S4, studied the
+associated \emph{real-valued} function. Throughout we write
+\[
+  c:=\log_3 2=0.6309297535714574\ldots,\qquad \lb=1/c=1.5849625007\ldots
+\]
+Their Definition~26 gives a function $F$ on $(c,1]$, their Definition~28 a companion
+$F^{*}$ on $(0,c)$; both are strictly increasing devil's staircases, rational at
+rationals and irrational at irrationals. On page~158 of \cite{LS09} they write, of $F$:
+
+\begin{quote}
+``The function is similar to other devil's staircases. Perhaps the first one of this type
+was given by B\H ohmer \cite{Bohmer27}, proving the transcendence of certain dyadic
+fractions. \emph{It seems that $F$ additionally maps irrationals to transcendental
+numbers. We have no proof.}''
+\end{quote}
+
+\noindent
+The question was not revisited in their later preprint \cite{LS21}, which mentions $F$
+and $F^{*}$ only for irrationality.
+
+This note does two things.
+
+\textbf{First} (\S\ref{sec:identities}), it answers the remark by writing both staircases
+as Hecke--Mahler series. With
+\begin{equation}\label{eq:H}
+  H_u(z,w):=\sum_{n\ge1}z^{n}\sum_{1\le j\le\lfloor nu\rfloor}w^{j}
+\end{equation}
+we prove
+\[
+  F(x)=-1-\tfrac16\,H_{1/x-1}\!\left(\tfrac23,2\right)\ \ (x\in(c,1)\setminus\Q),
+  \qquad
+  F^{*}(x)=\tfrac16\,H_{x}\!\left(\tfrac12,3\right)\ \ (x\in(0,c)\setminus\Q).
+\]
+In both cases the Hecke--Mahler convergence condition $|zw^{u}|<1$ reduces to exactly the
+stated interval, with no slack at either end, and transcendence at every irrational
+argument is then a specialisation of Loxton and van der Poorten \cite[Theorem~8]{LvdP77}.
+We claim no novelty for the transcendence input itself; what is supplied here is the
+substitution. Section~\ref{sec:credit} says precisely what each source gives.
+
+\textbf{Second} (\S\ref{sec:onesided}), it asks a finer question that the transcendence
+statement does not touch: given one staircase value, how well can rationals approach it
+\emph{from below}, and how well \emph{from above}? These two exponents can differ, and
+one of them can be infinite while the other is finite. The headline case is
+Example~\ref{ex:main}; the general statement is Theorem~\ref{thm:parity}.
+
+A word on scope. Everything here concerns \emph{real} numbers attached to mechanical
+words. The $2$-adic values $\Phi(v)$ are different numbers, in a different completion of
+$\Q$, and no statement below bears on them or on the Collatz conjecture; see
+Remark~\ref{rem:2adic}.
+
+\section{The two staircases as Hecke--Mahler series}\label{sec:identities}
+
+\subsection{L\'opez--Stoll's setting}
+
+Fix $0<x\le 1$. The \emph{upper mechanical word} of slope $x$ and intercept $0$ is
+$m_x=(\lceil (j+1)x\rceil-\lceil jx\rceil)_{j\ge0}$, an element of $\{0,1\}^{\N}$
+\cite[Definition~10]{LS09}. Let $d_0<d_1<\cdots$ be the positions of its letters $1$.
+
+\begin{lemma}[{\cite[Lemma~11]{LS09}}]\label{lem:L11}
+$d_i=\lfloor i/x\rfloor$ for every $i\ge0$.
+\end{lemma}
+
+The conjugacy map is given on digits by
+$\Phi\bigl(\sum_i 2^{d_i}\bigr)=-\sum_{i\ge0}2^{d_i}3^{-(i+1)}$
+\cite[eq.~(2)]{LS09}. For a finite word $w$ let $\varphi$ be the Halbeisen--Hungerb\"uhler
+function \cite{HH97}, $\varphi(\varepsilon)=0$, $\varphi(w0)=\varphi(w)$,
+$\varphi(w1)=3\varphi(w)+2^{|w|}$; if $p/q$ is in lowest terms then $m_{p/q}$ is purely
+periodic with period the Christoffel word of length $q$ and height $p$, and
+\begin{equation}\label{eq:L14}
+  \Phi(m_{p/q})=\frac{\varphi(m_{p/q})}{2^{q}-3^{p}}
+\end{equation}
+\cite[Lemmas~12 and 14]{LS09}. Write $p_n/q_n$ for the convergents of an irrational $x$,
+indexed from $p_0/q_0=0/1$ and $p_1/q_1=1/a_1$, and set
+\begin{equation}\label{eq:H_n}
+  H_n:=2^{q_n}-3^{p_n},\qquad g(p/q):=\frac{2^{q}}{6(3^{p}-2^{q})},\qquad
+  g'(p/q):=g(p/q)+\tfrac16=\frac{3^{p-1}}{2(3^{p}-2^{q})} .
+\end{equation}
+Definition~26 of \cite{LS09} sets $F(p/q):=\Phi(m_{p/q})$ and, for irrational $x\in(c,1]$,
+$F(x):=-\lim_k P_k/Q_k$, the limit of the generalised continued fraction of their
+Theorem~1; Lemmas~24 and 25 of \cite{LS09} give $g(p_k/q_k)\to0$ and the convergence.
+Definition~28 does the same on $(0,c)$ with the dual expansion of their eqs.~(15)--(22),
+whose endpoints we meet in \S\ref{sec:onesided}.
+
+\subsection{The series form at an irrational slope}
+
+\begin{lemma}\label{lem:seriesF}
+For irrational $x\in(c,1)$,
+$\displaystyle F(x)=-\sum_{i\ge0}\frac{2^{\lfloor i/x\rfloor}}{3^{\,i+1}}$,
+an absolutely convergent series.
+\end{lemma}
+
+\begin{proof}
+If $p/q\in(c,1)$ then $2^{q/p}<3$, so $\sum_{i\ge0}2^{\lfloor iq/p\rfloor}3^{-(i+1)}$
+converges in $\R$; splitting $i=r+np$ with $0\le r<p$ and summing the geometric series in
+$n$ gives, exactly as in the $2$-adic computation of \cite[Lemma~12]{LS09},
+\[
+  -\sum_{i\ge0}\frac{2^{\lfloor iq/p\rfloor}}{3^{\,i+1}}
+   =\frac{3^{p}}{2^{q}-3^{p}}\sum_{r=0}^{p-1}\frac{2^{\lfloor rq/p\rfloor}}{3^{\,1+r}}
+   =\frac{\varphi(m_{p/q})}{2^{q}-3^{p}}=F(p/q),
+\]
+the middle equality being \eqref{eq:L14} together with
+$\varphi(w)=\sum_{i=0}^{h-1}3^{\,h-1-i}2^{d_i}$ \cite[eq.~(7)]{LS09} and
+Lemma~\ref{lem:L11}. By \cite[Theorem~1, Lemmas~24--25 and Definition~26]{LS09},
+$F(x)=\lim_k F(p_k/q_k)$. Fix $a$ with $1/x<a<\lb$. For all large $k$ we have
+$q_k/p_k<a$, so every term is dominated by $2^{ia}3^{-(i+1)}$, which is summable; and for
+each fixed $i\ge1$ the number $i/x$ is irrational, so
+$\lfloor iq_k/p_k\rfloor\to\lfloor i/x\rfloor$. Dominated convergence finishes the proof.
+\end{proof}
+
+The companion runs through the dual expansion. On $(0,c)$ the series of
+Lemma~\ref{lem:seriesF} \emph{diverges}, which is why \cite[\S4]{LS09} abandons the
+na\"\i ve extension of $F$ there and builds $F^{*}$ instead; see
+Remark~\ref{rem:notextension}.
+
+\begin{lemma}\label{lem:seriesFs}
+For irrational $x\in(0,c)$,
+$\displaystyle F^{*}(x)=\sum_{j\ge1}\frac{3^{\,j-1}}{2^{\lceil j/x\rceil}}$,
+an absolutely convergent series.
+\end{lemma}
+
+\begin{proof}
+For $p/q\in(0,c)$ in lowest terms, $3^{p}<2^{q}$. The positions of the $p$ letters $1$ in
+the period of $m_{p/q}$ are $\lfloor iq/p\rfloor$, $0\le i<p$, so by
+\cite[eq.~(7)]{LS09} the finite carry is
+$\varphi(m_{p/q})=\sum_{i=0}^{p-1}3^{\,p-1-i}2^{\lfloor iq/p\rfloor}$. Divide by $2^{q}$
+and substitute $j=p-i$; since $\lfloor (p-j)q/p\rfloor=q-\lceil jq/p\rceil$ one gets
+\begin{equation}\label{eq:Fsrat}
+  F^{*}(p/q)=\frac{\varphi(m_{p/q})}{2^{q}-3^{p}}
+  =\frac{\sum_{j=1}^{p}3^{\,j-1}2^{-\lceil jq/p\rceil}}{1-3^{p}/2^{q}} .
+\end{equation}
+By \cite[(15),(16) and Definition~28]{LS09}, $F^{*}(x)=\lim_k F^{*}(p_k/q_k)$: the
+entries of their (16) of even index are the uncorrected values $F^{*}(p_k/q_k)$, those of
+odd index carry the correction $g'(p_k/q_k)$ of \eqref{eq:H_n}, which tends to $0$.
+Choose $a$ with $\lb<a<1/x$. Eventually $q_k/p_k>a$, so the $j$th numerator term is at
+most $\tfrac13(3\cdot2^{-a})^{j}$ with $3\cdot2^{-a}<1$, a summable majorant, while
+$3^{p_k}/2^{q_k}\to0$. For each fixed $j$, $j/x\notin\Z$, so
+$\lceil jq_k/p_k\rceil\to\lceil j/x\rceil$. Dominated convergence again.
+\end{proof}
+
+\subsection{The identities}
+
+\begin{theorem}\label{thm:A}
+For every irrational $x\in(c,1)$, with $u=1/x-1\in(0,\lb-1)$,
+\[
+  F(x)\;=\;-1-\tfrac16\,H_{u}\!\left(\tfrac23,2\right)
+        \;=\;-\tfrac13\Bigl(1+\sum_{n\ge1}\bigl(\tfrac23\bigr)^{n}2^{\lfloor nu\rfloor}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Since $1<1/x<\lb$ we have $0<u<\lb-1=0.5849\ldots<1$ and $u$ is irrational. Also
+$\lfloor i/x\rfloor=i+\lfloor iu\rfloor$, and $2^{m}=1+\tfrac12\sum_{j=1}^{m}2^{j}$ for
+every integer $m\ge0$. Hence, by Lemma~\ref{lem:seriesF},
+\[
+  F(x)=-\tfrac13\sum_{i\ge0}\Bigl(\tfrac23\Bigr)^{i}2^{\lfloor iu\rfloor}
+      =-\tfrac13\Bigl[\sum_{i\ge0}\Bigl(\tfrac23\Bigr)^{i}
+        +\tfrac12\sum_{i\ge1}\Bigl(\tfrac23\Bigr)^{i}\sum_{j=1}^{\lfloor iu\rfloor}2^{j}\Bigr]
+      =-\tfrac13\Bigl[3+\tfrac12H_u\bigl(\tfrac23,2\bigr)\Bigr],
+\]
+the term $i=0$ having an empty inner sum. The second form follows from the first line.
+\end{proof}
+
+\begin{theorem}\label{thm:B}
+For every irrational $x\in(0,c)$,
+\[
+  F^{*}(x)=\tfrac16\,H_{x}\!\left(\tfrac12,3\right)
+          =\tfrac14\Bigl(\sum_{n\ge1}2^{-n}3^{\lfloor nx\rfloor}-1\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+For irrational $x$ and integers $j,n\ge1$ one has $j\le\lfloor nx\rfloor$ if and only if
+$n\ge\lceil j/x\rceil$. Summing the lattice $\{(n,j):1\le j\le\lfloor nx\rfloor\}$ in the
+other order,
+\[
+  H_x\bigl(\tfrac12,3\bigr)=\sum_{j\ge1}3^{j}\sum_{n\ge\lceil j/x\rceil}2^{-n}
+   =\sum_{j\ge1}3^{j}2^{\,1-\lceil j/x\rceil}=6\sum_{j\ge1}3^{\,j-1}2^{-\lceil j/x\rceil},
+\]
+which is $6F^{*}(x)$ by Lemma~\ref{lem:seriesFs}. The second form follows from
+$\sum_{j=1}^{m}w^{j}=(w^{m+1}-w)/(w-1)$ with $w=3$.
+\end{proof}
+
+\subsection{Transcendence}
+
+The series \eqref{eq:H} is the Hecke--Mahler series in the normalisation of Bugeaud and
+Laurent \cite[\S1]{BL23}, who write $F_{\theta,\rho}(z_1,z_2)$ for
+$\sum_{k_1\ge1}\sum_{k_2=1}^{\lfloor k_1\theta+\rho\rfloor}z_1^{k_1}z_2^{k_2}$; thus
+$H_u(z,w)=F_{u,0}(z,w)$. Mahler \cite{Mahler29} introduced it and settled $\rho=0$ for
+quadratic $\theta$; Loxton and van der Poorten \cite[Theorem~8]{LvdP77} settled $\rho=0$
+for every irrational $\theta\in(0,1)$: $F_{\theta,0}(\beta,\alpha)$ is transcendental for
+all nonzero algebraic $\alpha,\beta$ with $|\beta\alpha^{\theta}|<1$ and
+$\beta^{q_k}\alpha^{p_k}\neq1$ for all $k\ge1$, where $p_k/q_k$ are the convergents of
+$\theta$. Bugeaud and Laurent \cite[Theorem~1.1]{BL23} removed the exceptional condition
+and allowed arbitrary intercepts.
+
+\begin{corollary}\label{cor:transc}
+$F(x)$ is transcendental for every irrational $x\in(c,1)$, and $F^{*}(x)$ is
+transcendental for every irrational $x\in(0,c)$. On each interval the staircase takes an
+algebraic value exactly at the rational points, where its value is rational.
+\end{corollary}
+
+\begin{proof}
+Right-hand side: take $\theta=u=1/x-1$, $(\beta,\alpha)=(2/3,2)$. Then
+$|\beta\alpha^{\theta}|=\tfrac23\cdot2^{1/x-1}=2^{1/x}/3<1$ if and only if $1/x<\lb$, that
+is, if and only if $x>c$; so the convergence condition is exactly the domain. Moreover
+$\beta^{q}\alpha^{p}=2^{p+q}/3^{q}\neq1$ for $q\ge1$, since $3^{q}$ is odd and $>1$.
+Left-hand side: take $\theta=x$, $(\beta,\alpha)=(1/2,3)$; then
+$|\beta\alpha^{\theta}|=3^{x}/2<1$ exactly when $x<c$, and
+$\beta^{q}\alpha^{p}=3^{p}/2^{q}\neq1$ for $q\ge1$. In each case
+\cite[Theorem~8]{LvdP77} applies, and Theorems~\ref{thm:A} and \ref{thm:B} transport the
+conclusion through a map $t\mapsto\lambda t+\nu$ with $\lambda\in\Q^{\times}$,
+$\nu\in\Q$. At a rational slope the value is a ratio of integers with nonzero denominator
+by \eqref{eq:L14} and \eqref{eq:Fsrat}. The critical slope $x=c$ lies in neither domain.
+\end{proof}
+
+\begin{remark}\label{rem:quadratic}
+When $u$ (resp.\ $x$) is a quadratic irrational the chain of functional equations closes
+and the conclusion is already Mahler's \cite{Mahler29}; this covers, for instance,
+$x=\sqrt2/2$ on the right, where $u=\sqrt2-1=[0;\overline{2}]$.
+\end{remark}
+
+\begin{remark}\label{rem:notextension}
+$F^{*}$ is \emph{not} the artificial extension of $F$ discussed on p.~159 of \cite{LS09}.
+There, for $0<\alpha<c$, the real sequence $(-P_k/Q_k)$ of their Theorem~1 has two limit
+points and one may define a function by its upper limit; that function is positive, has
+gaps to the left of every rational, and is explicitly abandoned (``So we abandon $F$ and
+construct a new function $F^{*}$''). On $(0,c)$ the number $\varphi(m_{p/q})/(2^{q}-3^{p})$
+used by Definition~28 is no longer $\Phi_{\R}(m_{p/q})$, because the real series diverges
+there.
+\end{remark}
+
+\begin{remark}\label{rem:2adic}
+Corollary~\ref{cor:transc} concerns real numbers. The $2$-adic values $\Phi(v)\in\Z_2$
+of the same words are different objects; their transcendence over $\Q$ is a separate
+question, settled for Sturmian words by other means \cite{Allikvere26,DJ26hex}. The real
+series converges precisely when the density of letters $1$ exceeds $c$, so the two
+settings do not even have the same domain. Neither implies the other.
+\end{remark}
+
+\section{One-sided rational approximation}\label{sec:onesided}
+
+\subsection{The exponents}
+
+\begin{definition}\label{def:mu}
+For irrational $y$ let $\mu_-(y)$ be the supremum of the real $s$ for which
+$0<y-A/B<B^{-s}$ holds for infinitely many reduced fractions $A/B$ with $B>0$, and
+$\mu_+(y)$ the supremum of those $s$ for which $0<A/B-y<B^{-s}$ holds infinitely often.
+Thus $\mu(y)=\max(\mu_-(y),\mu_+(y))$ is the ordinary irrationality exponent, and
+$\mu_{\pm}(y)\ge 2$ always. A positive rational multiple preserves both exponents; a
+negative one interchanges them.
+\end{definition}
+
+Throughout this section $x=[0;a_1,a_2,\dots]$ is irrational with
+\begin{equation}\label{eq:hyp}
+  a_n\ge4\quad\text{for every }n\ge1,
+\end{equation}
+$p_n/q_n$ are its convergents indexed from $p_0/q_0=0/1$, $y:=F^{*}(x)$ and
+\[
+  D:=1-x\lb .
+\]
+Hypothesis \eqref{eq:hyp} forces $x<1/a_1\le1/4$, hence
+\begin{equation}\label{eq:Dbig}
+  D>1-\tfrac14\lb=0.6037593748\ldots>\tfrac35 ,
+\end{equation}
+and $q_{n+1}\ge4q_n$ for every $n\ge0$.
+
+\subsection{The example}
+
+\begin{example}\label{ex:main}
+Let $x=[0;4,4,5,4,6,4,7,4,8,\dots]$, so $a_1=4$, $a_n=4$ for even $n$, and
+$a_n=(n+7)/2$ for odd $n\ge3$. Then $x=0.2359260421241559\ldots$,
+$D=0.6260660702896530\ldots$, and
+\[
+  \boxed{\ \mu_-\bigl(F^{*}(x)\bigr)=\infty,\qquad
+          \mu_+\bigl(F^{*}(x)\bigr)=5D=3.1303303514\ldots\ }
+\]
+Indeed $q_{n+1}/q_n=a_{n+1}+q_{n-1}/q_n$. For $n$ even the index $n+1$ is odd, so
+$a_{n+1}\in\{5,6,7,\dots\}$ and these ratios increase without bound; for $n$ odd we have
+$a_{n+1}=4$ and $q_{n-1}/q_n\le1/a_n\to0$, so those ratios decrease to $4$. The measured
+ratios are
+\[
+\begin{array}{llllllll}
+ n \text{ even}: & 5.2353 & 6.2386 & 7.2404 & 8.2417 & 9.2426 & 10.2434 & 11.2440\\
+ n \text{ odd} : & 4.1910 & 4.1603 & 4.1381 & 4.1213 & 4.1082 & 4.0976 &
+\end{array}
+\]
+for $n=2,4,\dots,14$ and $n=3,5,\dots,13$. Theorem~\ref{thm:parity} then gives the two
+displayed values. So $F^{*}(x)$ is a Liouville number --- hence $\mu(F^{*}(x))=\infty$ ---
+yet it is approximable from above only to the finite exponent $3.1303303514\ldots$.
+\end{example}
+
+The example is stated first because it shows what has to be proved: a statement about
+\emph{one} side cannot be read off any two-sided irrationality measure, since no finite
+two-sided measure exists for this number at all.
+
+\subsection{The corrected endpoints}
+
+Everything rests on the dual expansion of \cite[(15)--(22)]{LS09}. Write
+\begin{equation}\label{eq:rn}
+  r_n:=\frac{P'_n}{V_n}:=
+  \begin{cases}
+    \dfrac{\varphi(m_{p_n/q_n})}{H_n}, & n\text{ even},\\[8pt]
+    \dfrac{2\varphi(m_{p_n/q_n})-3^{\,p_n-1}}{2H_n}, & n\text{ odd},
+  \end{cases}
+  \qquad
+  d_n:=\frac{3^{\,p_n+p_{n+1}-1}}{2H_nH_{n+1}} .
+\end{equation}
+The second line is $F^{*}(p_n/q_n)+g'(p_n/q_n)$ with $g'$ as in \eqref{eq:H_n}; the first
+is the bare staircase value. By \eqref{eq:hyp}, $p_n/q_n\le1/4<c$, so $H_n>0$ and
+$d_n>0$. L\'opez and Stoll prove
+\begin{equation}\label{eq:LS2021}
+  P'_{n+1}V_n-P'_nV_{n+1}=(-1)^{n}3^{\,p_{n+1}+p_n-1},
+  \qquad
+  \frac{P'_{n+1}}{V_{n+1}}=\sum_{j=0}^{n}(-1)^{j}d_j ,
+\end{equation}
+their (20) and (21), and $r_n\to y$, their (22) with Definition~28.
+
+\begin{proposition}[reduced denominators]\label{prop:red}
+For every $n\ge0$ the fraction $r_n$ in \eqref{eq:rn} is already in lowest terms: $V_n=H_n$
+for $n$ even and $V_n=2H_n$ for $n$ odd, and $\gcd(P'_n,V_n)=1$.
+\end{proposition}
+
+\begin{proof}
+By the determinant identity in \eqref{eq:LS2021}, $\gcd(P'_n,V_n)$ divides
+$3^{\,p_{n+1}+p_n-1}$, so it is a power of $3$. For $n\ge1$ we have $p_n\ge1$, hence
+$H_n=2^{q_n}-3^{p_n}\equiv2^{q_n}\not\equiv0\pmod 3$; and the extra factor $2$ at odd $n$
+is a power of $2$. Therefore $3\nmid V_n$ and the gcd is $1$. (For $n=0$, $V_0=H_0=1$.)
+The factor $2$ at odd $n$ survives for a second reason: $2\varphi(m_{p_n/q_n})-3^{\,p_n-1}$
+is odd.
+\end{proof}
+
+\begin{lemma}[sizes]\label{lem:sizes}
+For $n\ge1$, $\;q_n-\tfrac13\le\log_2 H_n\le q_n$; consequently
+$|\log_2 V_n-q_n|\le1$ for every $n\ge0$; and for every $n\ge0$,
+\begin{equation}\label{eq:dsize}
+  \bigl|\log_2 d_n+D\,(q_n+q_{n+1})\bigr|<\tfrac72 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$3^{p_n}/2^{q_n}=2^{-(q_n-p_n\lb)}$ and $q_n-p_n\lb\ge q_n(1-\tfrac14\lb)\ge0.6\,q_n\ge2.4$
+for $n\ge1$ by \eqref{eq:Dbig} and $q_n\ge4$; so $3^{p_n}/2^{q_n}\le2^{-2.4}<1/5$ and
+$\log_2 H_n=q_n+\log_2(1-3^{p_n}2^{-q_n})\in[q_n-\tfrac13,q_n]$. Hence
+$\log_2 V_n\in[q_n-\tfrac13,q_n]$ for $n$ even and $\log_2 V_n\in[q_n+\tfrac23,q_n+1]$ for
+$n$ odd, so $|\log_2 V_n-q_n|\le1$; for $n=0$, $V_0=H_0=1$ and $\log_2V_0=0=q_0-1$.
+For \eqref{eq:dsize},
+$\log_2 d_n=(p_n+p_{n+1})\lb-1-\log_2 H_n-\log_2 H_{n+1}$, while
+$|p_n-xq_n|<1/q_{n+1}\le\tfrac14$ gives
+$|(p_n+p_{n+1})\lb-x(q_n+q_{n+1})\lb|\le\tfrac12\lb<0.8$. Collecting,
+the error is at most $1+\tfrac13+\tfrac13+0.8<\tfrac72$ for $n\ge1$; for $n=0$ use
+$\log_2 H_0=0=q_0-1$, which costs at most $1$ more and still leaves the bound below
+$\tfrac72$.
+\end{proof}
+
+\begin{proposition}[signs and enclosure]\label{prop:sign}
+Under \eqref{eq:hyp}, $d_{n+1}<d_n$ for every $n\ge0$, and consequently
+\[
+  (-1)^{n}\bigl(y-r_n\bigr)>0
+  \qquad\text{and}\qquad
+  d_n-d_{n+1}\;\le\;|y-r_n|\;\le\;d_n .
+\]
+That is: the endpoints of \emph{even} index lie strictly below $y$, those of \emph{odd}
+index strictly above, and no endpoint serves both sides.
+\end{proposition}
+
+\begin{proof}
+From \eqref{eq:LS2021}, $y-r_n=\sum_{j\ge n}(-1)^{j}d_j$. By \eqref{eq:dsize},
+$\log_2(d_{n+1}/d_n)\le-D(q_{n+2}-q_n)+7$. Hypothesis~\eqref{eq:hyp} gives
+$q_{n+2}=a_{n+2}q_{n+1}+q_n\ge4(4q_n+q_{n-1})+q_n\ge17q_n$, so $q_{n+2}-q_n\ge16q_n\ge16$,
+and by \eqref{eq:Dbig} the right side is at most $-0.6\cdot16+7=-2.6<0$. So $(d_n)$ is
+strictly decreasing and the tail is an alternating series with decreasing terms; its sign
+is that of its first term, $(-1)^{n}$, and its modulus lies between $d_n-d_{n+1}$ and
+$d_n$.
+\end{proof}
+
+\begin{proposition}[the exponent at an endpoint]\label{prop:en}
+Put $e_n:=-\log|y-r_n|/\log V_n$. Then
+\[
+  e_n=D\Bigl(1+\frac{q_{n+1}}{q_n}\Bigr)+\varepsilon_n,
+\]
+where $\varepsilon_n\to0$ along any subsequence on which $q_{n+1}/q_n$ stays bounded, and
+$e_n\to\infty$ along any subsequence on which $q_{n+1}/q_n\to\infty$. In particular
+$e_n\ge 5D>3$ for all large $n$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:sign} and \eqref{eq:dsize},
+$-\log_2|y-r_n|=D(q_n+q_{n+1})+O(1)$ with an absolute implied constant (the loss from
+$d_n-d_{n+1}$ to $d_n$ is at most the $2.6$ bits of the previous proof), and by
+Lemma~\ref{lem:sizes} $\log_2 V_n=q_n+O(1)$. Hence
+$e_n=\bigl(D(1+R_n)q_n+O(1)\bigr)/\bigl(q_n+O(1)\bigr)$ with $R_n=q_{n+1}/q_n\ge4$. If
+$R_n$ is bounded this is $D(1+R_n)+O(1/q_n)$; if $R_n\to\infty$ then $e_n/(D(1+R_n))\to1$
+and both sides tend to $\infty$. Finally $R_n\ge a_{n+1}\ge4$, so $e_n\ge5D+o(1)$, and
+$5D>3$ by \eqref{eq:Dbig}.
+\end{proof}
+
+\subsection{Every other reduced fraction}
+
+A calculation along the endpoints alone gives only lower bounds. The next proposition is
+what converts them into exact values. Note that the L\'opez--Stoll expansion is a
+\emph{generalised} continued fraction: by \eqref{eq:LS2021} its adjacent determinant is
+$3^{\,p_{n+1}+p_n-1}$, not $\pm1$, so the classical theory of best approximation does not
+apply and the bound has to be proved by hand.
+
+\begin{proposition}[cubic separation]\label{prop:cubic}
+Assume \eqref{eq:hyp}. For every reduced fraction $A/B$ with $B\ge1$ that is not one of
+the endpoints $r_n$,
+\[
+  \Bigl|\,y-\frac{A}{B}\,\Bigr|\;>\;\frac{1}{8192\,B^{3}} .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $E_n=|y-r_n|\le d_n$. By \eqref{eq:Dbig} and $q_n\le q_{n+1}/4$,
+\[
+  D\,(q_n+q_{n+1})-q_n\;\ge\;\tfrac35(q_n+q_{n+1})-q_n
+  \;\ge\;\tfrac35q_{n+1}-\tfrac25\cdot\tfrac{q_{n+1}}{4}\;=\;\tfrac12q_{n+1}.
+\]
+Combining with Lemma~\ref{lem:sizes} and \eqref{eq:dsize},
+\[
+  \log_2(V_nE_n)\le q_n+1-D(q_n+q_{n+1})+\tfrac72
+   \le-\tfrac12q_{n+1}+\tfrac92
+   \le-\tfrac12\log_2 V_{n+1}+\tfrac12+\tfrac92 ,
+\]
+the last step because $\log_2V_{n+1}\le q_{n+1}+1$. So $V_nE_n\le C\,V_{n+1}^{-1/2}$ with
+$C:=2^{5}=32$. The denominators $V_n$ are
+strictly increasing to $\infty$ and $V_0=1$, so for any $B\ge1$ there is a largest $n$
+with $V_n<(2CB)^{2}$; then $V_{n+1}\ge(2CB)^{2}$ and therefore
+\[
+  E_n\le \frac{C}{V_n}V_{n+1}^{-1/2}\le\frac{C}{V_n\cdot 2CB}=\frac{1}{2BV_n}.
+\]
+Since $A/B\ne r_n=P'_n/V_n$ and both are reduced, $|AV_n-P'_nB|\ge1$, whence
+$|A/B-r_n|\ge1/(BV_n)$ and
+\[
+  \Bigl|y-\frac{A}{B}\Bigr|\ \ge\ \frac{1}{BV_n}-E_n\ \ge\ \frac{1}{2BV_n}
+  \ >\ \frac{1}{2B\cdot 4C^{2}B^{2}}\ =\ \frac{1}{8C^{2}B^{3}}\ =\ \frac{1}{8192\,B^{3}} .
+\qedhere
+\]
+\end{proof}
+
+\subsection{The parity formulas}
+
+\begin{theorem}\label{thm:parity}
+Let $x=[0;a_1,a_2,\dots]$ be irrational with $a_n\ge4$ for all $n$, let $p_n/q_n$ be its
+convergents indexed from $p_0/q_0=0/1$, let $y=F^{*}(x)$ and $D=1-x\lb$. Then
+\[
+  \mu_-(y)=D\Bigl(1+\limsup_{n\ \mathrm{even}}\frac{q_{n+1}}{q_n}\Bigr),
+  \qquad
+  \mu_+(y)=D\Bigl(1+\limsup_{n\ \mathrm{odd}}\frac{q_{n+1}}{q_n}\Bigr),
+\]
+infinite values allowed. Both are at least $5D>3$.
+\end{theorem}
+
+\begin{proof}
+Lower bounds. By Proposition~\ref{prop:sign} the endpoints of even index approach $y$
+from below and those of odd index from above, so by Proposition~\ref{prop:en} each side
+admits infinitely many approximations with exponent tending to $D(1+q_{n+1}/q_n)$ along
+the corresponding parity class; take limits superior.
+
+Upper bounds. Let $s>3$ and suppose $0<y-A/B<B^{-s}$ for infinitely many reduced $A/B$.
+By Proposition~\ref{prop:cubic} all but finitely many of these are endpoints $r_n$, and by
+Proposition~\ref{prop:sign} an endpoint below $y$ has even index. Hence
+$s\le\limsup_{n\ \mathrm{even}}e_n$, which by Proposition~\ref{prop:en} equals
+$D\bigl(1+\limsup_{n\ \mathrm{even}}q_{n+1}/q_n\bigr)$. Since that quantity is at least
+$5D>3$, no value $s\le3$ can exceed it, and $\mu_-(y)$ is exactly as claimed. The
+argument for $\mu_+$ is identical with ``odd'' in place of ``even''.
+\end{proof}
+
+\begin{corollary}\label{cor:periodic}
+If $x=[0;\overline{a}]$ with an integer $a\ge4$, so that $\lambda:=1/x=(a+\sqrt{a^2+4})/2$,
+then $\mu_-(y)=\mu_+(y)=\mu(y)=(1+\lambda)\bigl(1-\lb/\lambda\bigr)$. If
+$x=[0;\overline{a,b}]$ with $a,b\ge4$ then
+$\mu_-(y)=D(1+1/x)$ and $\mu_+(y)=D(1+b+x)$, so either direction can carry the larger
+exponent.
+\end{corollary}
+
+\begin{proof}
+For $[0;\overline a]$ every ratio $q_{n+1}/q_n$ tends to $\lambda$, and
+$D=1-\lb/\lambda$. For $[0;\overline{a,b}]$ the even-index ratios tend to
+$a+1/(b+x)=1/x$ and the odd-index ones to $b+x$.
+\end{proof}
+
+\subsection{Worked values}\label{ss:table}
+
+All entries are produced by \code{scripts/verify\_exponents.py} in exact arithmetic;
+$e_n$ is the measured exponent of the $n$th endpoint and the last column is the
+prediction of Proposition~\ref{prop:en}.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccrrr}
+\hline
+slope $x$ & & $n$ & $q_n$ & side & $\log_2V_n$ & $e_n$ & $D(1+q_{n+1}/q_n)$\\
+\hline
+$[0;\overline{4}]=\sqrt5-2$ & $D=0.6258411080$ & 2 & 17 & below & 17.0 & 3.429583 & 3.276462\\
+ & & 3 & 72 & above & 73.0 & 3.267442 & 3.276974\\
+ & & 4 & 305 & below & 305.0 & 3.285423 & 3.276945\\
+\hline
+$[0;\overline{4,8}]=3\sqrt2-4$ & $D=0.6154236098$ & 2 & 33 & below & 33.0 & 3.230349 & 3.151715\\
+ & & 3 & 136 & above & 137.0 & 5.665485 & 5.688143\\
+ & & 4 & 1121 & below & 1121.0 & 3.154088 & 3.151781\\
+\hline
+$[0;\overline{8,4}]=(3\sqrt2-4)/2$ & $D=0.8077118049$ & 2 & 33 & below & 33.0 & 7.543677 & 7.465215\\
+ & & 3 & 272 & above & 273.0 & 4.130866 & 4.136553\\
+ & & 4 & 1121 & below & 1121.0 & 7.467696 & 7.465390\\
+\hline
+$[0;4,4,5,4,6,\dots]$ & $D=0.6260660703$ & 2 & 17 & below & 17.0 & 4.056684 & 3.903706\\
+ & & 3 & 89 & above & 90.0 & 3.242489 & 3.249916\\
+ & & 4 & 373 & below & 373.0 & 4.538777 & 4.531846\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+The resulting exponents are
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+slope $x$ & $\mu_-\bigl(F^{*}(x)\bigr)$ & $\mu_+\bigl(F^{*}(x)\bigr)$\\
+\hline
+$[0;\overline{4}]=\sqrt5-2$ & $3.2769465848\ldots$ & $3.2769465848\ldots$\\
+$[0;\overline{4,8}]=3\sqrt2-4$ & $3.1517814526\ldots$ & $5.6881392954\ldots$\\
+$[0;\overline{8,4}]=(3\sqrt2-4)/2$ & $7.4653899913\ldots$ & $4.1365508981\ldots$\\
+$[0;4,4,5,4,6,4,7,\dots]$ & $\infty$ & $5D=3.1303303514\ldots$\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+The second and third rows are different slopes, and the larger exponent changes side
+between them: for $[0;\overline{a,b}]$ the below-side wins exactly when $1/x>b+x$.
+
+\subsection{Why \texorpdfstring{$a_n\ge4$}{a\_n >= 4}}\label{ss:threshold}
+
+Hypothesis \eqref{eq:hyp} is used three times, and all three uses are governed by the
+single inequality $D>3/5$: once to get $D(q_n+q_{n+1})-q_n\ge q_{n+1}/2$ in
+Proposition~\ref{prop:cubic} (which also uses $q_{n+1}\ge4q_n$), once to get
+$q_{n+2}-q_n\ge16q_n$ in Proposition~\ref{prop:sign}, and once to get $5D>3$, which is
+what makes the endpoint exponents beat the cubic separation of
+Proposition~\ref{prop:cubic}. With $a_1\ge4$ one has $x<1/4$ and so
+$D>1-\tfrac14\lb=0.6037593748\ldots$, a margin of $0.0038$ over $3/5$. With $a_1=3$ the
+slope can approach $1/3$, $D$ can fall to $0.4716791664\ldots$ and $5D$ to
+$2.3583958321\ldots<3$: the endpoints no longer dominate and the method collapses.
+
+\section{What each earlier source gives}\label{sec:credit}
+
+\subsection{L\'opez--Stoll}
+Everything in \S\ref{sec:onesided} is built on \cite[(15)--(22)]{LS09}: the corrected
+endpoints \eqref{eq:rn}, the adjacent determinant and the alternating series
+\eqref{eq:LS2021}, and the convergence $r_n\to y$. Lemma~\ref{lem:L11},
+\eqref{eq:L14} and \eqref{eq:Fsrat} are also theirs. What \S\ref{sec:onesided} adds is
+the reading of the signs (Proposition~\ref{prop:sign}), the exact reduced denominators
+(Proposition~\ref{prop:red}), and the comparison against all other rationals
+(Proposition~\ref{prop:cubic}).
+
+\subsection{Borwein--Borwein, and the two normalisations}\label{ss:BB}
+
+Borwein and Borwein \cite{BB93} study, for $0<\alpha<1$ and $\gamma\ge0$ with
+$n\alpha+\gamma$ never integral,
+\[
+  G_{\alpha,\gamma}(z,w)=\sum_{n\ge1}z^{n}w^{\lfloor n\alpha+\gamma\rfloor},
+  \qquad
+  F_{\alpha,\gamma}(z,w)=\sum_{n\ge1}z^{n}\sum_{m=1}^{\lfloor n\alpha+\gamma\rfloor}w^{m},
+\]
+their (0.3) and (0.4) on p.~294, the latter being our $H$ of \eqref{eq:H}. Their
+Theorem~0.1 assumes $|z|\le1$, $|w|\le1$, $|zw|\ne1$, $0<\alpha<1$, $\gamma\ge0$ and
+$\alpha+\gamma<1$, and their duality relation (0.6), p.~295, reads
+\begin{equation}\label{eq:BB06}
+  F_{\alpha,\gamma}(z,w)=\frac{zw}{(1-z)(1-w)}-\frac{w}{1-w}\,G_{\alpha,\gamma}(z,w).
+\end{equation}
+
+Our left-hand point $(z,w)=(1/2,3)$ has $|w|>1$ and so lies outside that hypothesis.
+One step of the Mahler chain repairs this. With $x$ as in Example~\ref{ex:main},
+$a_1=\lfloor1/x\rfloor=4$, and $x'=1/x-4=[0;4,5,4,6,4,7,\dots]=0.2386164367\ldots$, the
+functional equation of \cite[\S1]{BL23} gives
+\[
+  F_{x,0}\bigl(\tfrac12,3\bigr)
+   =-F_{x',0}\bigl(\tfrac3{16},\tfrac12\bigr)+\tfrac3{13},
+\]
+and $zw/((1-z)(1-w))=3/13$, $w/(1-w)=1$ at $(z,w)=(3/16,1/2)$. Composing with
+\eqref{eq:BB06} the rational terms cancel and
+\begin{equation}\label{eq:BBid}
+  6\,F^{*}(x)\;=\;F_{x,0}\bigl(\tfrac12,3\bigr)\;=\;G_{x',0}\bigl(\tfrac3{16},\tfrac12\bigr)
+  \;=\;\sum_{n\ge1}\Bigl(\tfrac3{16}\Bigr)^{n}2^{-\lfloor nx'\rfloor}
+  \;=\;0.2306265315937736\ldots
+\end{equation}
+At $(3/16,1/2)$ all of Theorem~0.1's hypotheses hold, so Borwein and Borwein already
+expand this very number. Two consequences matter here, and they differ by a sign.
+
+\begin{remark}[the normalisation decides the sides]\label{rem:sides}
+The multiplier in \eqref{eq:BBid} is $+6$ with no additive constant, so
+\[
+  \mu_-\Bigl(G_{x',0}\bigl(\tfrac3{16},\tfrac12\bigr)\Bigr)=\mu_-\bigl(F^{*}(x)\bigr)=\infty,
+  \qquad
+  \mu_+\Bigl(G_{x',0}\bigl(\tfrac3{16},\tfrac12\bigr)\Bigr)=5D ;
+\]
+the $G$ normalisation \emph{preserves} the two sides. By contrast
+$F_{x',0}(3/16,1/2)=3/13-6F^{*}(x)$ has multiplier $-1$, so it \emph{interchanges} them:
+that number is Liouville from \emph{above} and has exponent $5D$ from \emph{below}. Any
+transfer of a one-sided statement has to carry the sign of the multiplier; see
+\code{scripts/verify\_reflection.py}, which checks the exchange on the endpoints
+$3/13-6r_n$.
+\end{remark}
+
+\begin{remark}[Borwein--Borwein identify the infinite side]\label{rem:BB15}
+Equation (1.5) of \cite[\S1, p.~299]{BB93} is a \emph{signed} expansion,
+\[
+  G_{\alpha,\gamma}(z,w)=G^{N}_{\alpha,\gamma}(z,w)
+   +\frac{1-w}{w}\sum_{n\ge N}(-1)^{n+1}
+    \frac{z^{t^{*}_n}w^{s^{*}_n}}{(1-z^{q_n}w^{p_n})(1-z^{q_{n+1}}w^{p_{n+1}})},
+\]
+and they observe immediately after it that \emph{at $\gamma=0$} one has
+$t^{*}_N=q_N+q_{N+1}$ and $s^{*}_N=p_N+p_{N+1}$. For $0<z,w<1$ every factor is positive,
+so the sign of the tail is $(-1)^{N+1}$: the approximants $G^{N}=A_N/B_N$ of their (0.9)
+lie below $G$ for $N$ odd and above for $N$ even. Equivalently, and this is their own
+computation on p.~298, $B_NG-A_N=z^{q_N}\sum_{n\ge1}z^{n}w^{p_N+\lfloor n\alpha\rfloor}
+(w^{\Delta_n}-1)$ with $\Delta_n\in\{0,\operatorname{sign}\varepsilon_N\}$ and
+$\varepsilon_N=q_N\alpha-p_N$, whose sign is $(-1)^{N}$. In Example~\ref{ex:main} the
+large partial quotients of $x'$ sit at even index, that is at odd $N$, so the Liouville
+approximants are the ones lying \emph{below}. Thus \eqref{eq:BBid} and
+\cite[(1.5)]{BB93} together already identify the infinite side of our value in the $G$
+normalisation. We verified $\operatorname{sign}(G-G^{N})=(-1)^{N+1}$ for $N\le6$ and, with
+it, their Lemma~A2.1 in the form ``at most one $n\le q_{N+1}$ has $\Delta_n\ne0$'': in our
+case exactly one does, at $n=q_{N+1}$, which is their $\gamma=0$ remark.
+\end{remark}
+
+What \cite{BB93} does \emph{not} give, as far as we can see, is the finite exponent on the
+other side. Their quantitative work is \S5, which opens (p.~305) by setting
+$G:=G_{\alpha,\gamma}(1/p,1/q)$ with $p,q$ positive integers, and their Theorem~0.4
+(p.~297) carries the same hypothesis $z=1/p$, $w=1/q$, $pq>1$; our $z=3/16$ is not a
+reciprocal integer. Their estimate (5.1), p.~305, is
+$0<|G-h_N/k_N|=O\bigl(k_N^{-(1+q_{N+1}/q_N)(1/2+\epsilon)}\bigr)$, a \emph{lower} bound on
+the approximation exponent carrying a factor $1/2$ from the case split on the same page;
+the only statement about \emph{all} rationals invoked there is Roth's theorem (p.~306),
+used contrapositively to exclude algebraicity, which says nothing once the value is known
+transcendental. Their abstract (p.~293) asserts the Liouville conclusion ``for rational
+$z,w\in[-1,1]$'', which would cover $(3/16,1/2)$; \S5 proves it at reciprocal integers,
+and the extension is routine --- only the integrality of $k_N=p^{q_N}q^{p_N}B_N$ is at
+stake, and for $z=u/v$, $w=s/t$ one takes $k_N=v^{q_N}t^{p_N}-u^{q_N}s^{p_N}$. We
+therefore regard the \emph{Liouville} half of Example~\ref{ex:main} as substantially
+contained in \cite{BB93}, and credit it accordingly.
+
+\subsection{Mahler's method, and the exponent literature}
+
+Transcendence of Hecke--Mahler values at algebraic points is Mahler \cite{Mahler29} for
+quadratic slopes and Loxton--van der Poorten \cite[Theorem~8]{LvdP77} in general, with
+Bugeaud--Laurent \cite[Theorem~1.1]{BL23} the sharpest current form. For \emph{exponents},
+\cite[Theorem~1.3]{BL23} gives the regular continued fraction of an explicit rational
+multiple of $F_{\theta,\rho}(1/b,\cdot)$ when $b\ge2$ and $a\equiv1\pmod{b-1}$ are
+integers, and \cite[Theorem~1.5]{BL23} the irrationality exponent of
+$\xi_{s_{\theta,\rho}}(1/b,1/a)$, again for integers $b\ge2$, $a\ge1$. Once a regular
+continued fraction is known, the classical fact that even convergents lie below and odd
+above yields both one-sided exponents at once; so for reciprocal-integer arguments the
+parity phenomenon of Theorem~\ref{thm:parity} is not new, and we claim nothing there.
+Our arguments $(1/2,3)$ and $(3/16,1/2)$ are not of that form. We note also, without
+relying on it, that the exponent formula of \cite[Theorem~1.5]{BL23} involves only the
+continued-fraction data of $\theta$ and $\rho$ and not the bases, so it is algebraic at a
+quadratic slope, whereas the exponents of Corollary~\ref{cor:periodic} are affine in
+$\lb$ with algebraic coefficients and nonzero slope, hence transcendental by
+Gelfond--Schneider.
+
+Nishioka, Shiokawa and Tamura \cite{NST92} study the same two-variable function with an
+intercept and, according to the published description of that paper, obtain algebraic
+independence at algebraic points when the partial quotients of $\theta$ are unbounded, and
+irrationality measures at some rational points. We were unable to consult the original,
+and state explicitly that we have verified from it nothing beyond its bibliographic data
+and its classification (MSC 11J82, measures of irrationality and of transcendence): the
+range of rational points covered by its measures is known to us only from a secondary
+description, and we make no claim about it. An irrationality \emph{measure} is in any case
+a two-sided statement, and no two-sided statement can produce a finite exponent for the
+value of Example~\ref{ex:main}, whose two-sided exponent is infinite.
+
+\subsection{The author's \texorpdfstring{$2$}{2}-adic work}
+
+The parity-restricted limit superior used in Theorem~\ref{thm:parity}, the control of
+reduced denominators by an adjacent determinant, and the comparison of a distinguished
+family of approximants against all rationals all appear in \cite{DJ26hex} at the place
+$2$: respectively its \S4, its Proposition~6.3 with Remark~6.6, and its Lemma~6.13, with
+Corollary~6.15 for exactness under a region condition. Its \S4 also constructs a slope
+whose partial quotients are bounded along one parity and unbounded along the other, which
+is the device behind Example~\ref{ex:main}. The present note differs in one structural
+respect that is not a matter of technique: $\Q_2$ carries no order, so no $2$-adic
+argument can distinguish ``from above'' from ``from below''. Proposition~\ref{prop:sign},
+which does, is the step that makes a sided statement possible.
+
+\subsection{Priority}
+
+We leave priority open. The transcendence of \S\ref{sec:identities} is a specialisation of
+a 1977 theorem (1929 for quadratic slopes), and what is offered there is the substitution.
+The Liouville half of Example~\ref{ex:main} is substantially \cite{BB93}, as is the
+identification of the infinite side in the $G$ normalisation, by their (1.5). We have not
+located the finite one-sided exponent, nor the parity formulas at a non-reciprocal
+second argument, in the literature we could consult; we do not claim they are absent from
+it.
+
+\section{A question}\label{sec:question}
+
+The hypothesis $a_n\ge4$ is sharp for the method of \S\ref{sec:onesided} and not,
+as far as we know, for the conclusion.
+
+\begin{question}\label{q:three}
+What is $\mu\bigl(F^{*}([0;\overline3])\bigr)$, and are its two one-sided exponents equal?
+\end{question}
+
+\noindent
+Here $x=(\sqrt{13}-3)/2=0.3027756377\ldots$, $\lambda=1/x=(3+\sqrt{13})/2$ and
+$D=1-x\lb=0.5201119681\ldots$, which is below $3/5$. Since all ratios $q_{n+1}/q_n$
+tend to $\lambda$, the endpoints still give the lower bound $\mu_{\pm}\ge D(1+\lambda)$
+on both sides, numerically $2.2379251050\ldots$; and an argument of the shape of
+Proposition~\ref{prop:cubic}, run with the next endpoint instead of the cubic bound,
+gives $\mu\le1+\lambda/(D(1+\lambda)-1)=3.6679930992\ldots$. The two bounds do not meet,
+because $\lambda>(D(1+\lambda)-1)^{2}$; the first value of $\lambda$ at which they do meet
+is $3.9778668799\ldots$. Now $\lambda([0;\overline3])=3.3027756377\ldots$ falls short of
+that, while $\lambda([0;\overline4])=2+\sqrt5$ clears it. So $[0;\overline3]$
+is the first slope of constant type at which the exact exponent --- let alone its two
+one-sided refinements --- is left open by these arguments.
+
+\section*{Verification}
+
+The numerical assertions above are reproduced by three standard-library Python~3 scripts,
+with exact integer and rational arithmetic throughout; a certified rational bracket is
+used wherever an irrational quantity must be compared, and every comparison that decides
+something is exact. They need no network access and no third-party package.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+script & covers & checks\\
+\hline
+\code{verify\_identities.py} & \S\ref{sec:identities}: Theorems~\ref{thm:A}--\ref{thm:B}, hypotheses & 42\,559\\
+\code{verify\_exponents.py} & \S\ref{sec:onesided}: endpoints, signs, exponents, tables & 229\\
+\code{verify\_reflection.py} & \S\ref{ss:BB}: \eqref{eq:BBid}, the sides, \cite[(1.5)]{BB93} & 87\,972\\
+\hline
+\end{tabular}
+\end{center}
+
+\noindent
+Run them with \code{sh scripts/run\_all.sh}. Source, this PDF and the scripts are at
+\begin{center}\small
+\href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/collatz-two-block-occupation}}\\
+\href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{/tree/main/notes/lopez-stoll-staircases}}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{Allikvere26}
+J.~Allikvere,
+\emph{Periodic shadows, drift pressure, and transcendence of the $3x+1$ conjugacy map},
+Zenodo, 25 July 2026. \href{https://doi.org/10.5281/zenodo.21543841}{doi:10.5281/zenodo.21543841}.
+(Preprint, not refereed; concerns the $2$-adic values.)
+
+\bibitem{Bernstein94}
+D.~J.~Bernstein,
+\emph{A non-iterative $2$-adic statement of the $3N+1$ conjecture},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{121} (1994), 405--408.
+
+\bibitem{BernsteinLagarias96}
+D.~J.~Bernstein and J.~C.~Lagarias,
+\emph{The $3x+1$ conjugacy map},
+Canad.\ J.\ Math.\ \textbf{48} (1996), 1154--1169.
+
+\bibitem{Bohmer27}
+P.~E.~B\"ohmer,
+\emph{\"Uber die Transzendenz gewisser dyadischer Br\"uche},
+Math.\ Ann.\ \textbf{96} (1927), 367--377; 735.
+
+\bibitem{BB93}
+J.~M.~Borwein and P.~B.~Borwein,
+\emph{On the generating function of the integer part: $[n\alpha+\gamma]$},
+J.\ Number Theory \textbf{43} (1993), 293--318.
+
+\bibitem{BL23}
+Y.~Bugeaud and M.~Laurent,
+\emph{Transcendence and continued fraction expansion of values of Hecke--Mahler series},
+Acta Arith.\ \textbf{209} (2023), 59--90.
+\href{https://doi.org/10.4064/aa220323-18-1}{doi:10.4064/aa220323-18-1}.
+
+\bibitem{DJ26hex}
+E.~De Jes\'us,
+\emph{Transcendence of the $3x+1$ conjugacy map on Sturmian words}, version 3,
+Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24696048}{doi:10.5281/zenodo.24696048}.
+
+\bibitem{HH97}
+L.~Halbeisen and N.~Hungerb\"uhler,
+\emph{Optimal bounds for the length of rational Collatz cycles},
+Acta Arith.\ \textbf{78} (1997), 227--239.
+
+\bibitem{LS09}
+J.~L\'opez and P.~Stoll,
+\emph{The $3x+1$ conjugacy map over a Sturmian word},
+Integers \textbf{9} (2009), \#A13, 141--162.
+\href{https://doi.org/10.1515/integ.2009.014}{doi:10.1515/integ.2009.014}.
+
+\bibitem{LS21}
+J.~L\'opez and P.~Stoll,
+\emph{The $3x+1$ periodicity conjecture in $\mathbb{R}$},
+arXiv:2101.12747 (2021).
+
+\bibitem{LvdP77}
+J.~H.~Loxton and A.~J.~van der Poorten,
+\emph{Arithmetic properties of certain functions in several variables III},
+Bull.\ Austral.\ Math.\ Soc.\ \textbf{16} (1977), 15--47.
+
+\bibitem{Mahler29}
+K.~Mahler,
+\emph{Arithmetische Eigenschaften der L\"osungen einer Klasse von Funktionalgleichungen},
+Math.\ Ann.\ \textbf{101} (1929), 342--366.
+
+\bibitem{NST92}
+K.~Nishioka, I.~Shiokawa and J.~Tamura,
+\emph{Arithmetical properties of a certain power series},
+J.\ Number Theory \textbf{42} (1992), 61--87.
+(Not consulted in the original; see \S\ref{sec:credit}.)
+
+\end{thebibliography}
+
+\end{document}
