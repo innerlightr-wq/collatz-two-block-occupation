@@ -126,6 +126,9 @@ statement does not touch: given one staircase value, how well can rationals appr
 \emph{from below}, and how well \emph{from above}? These two exponents can differ, and
 one of them can be infinite while the other is finite. The headline case is
 Example~\ref{ex:main}; the general statement is Theorem~\ref{thm:parity}.
+Appendix~\ref{app:twoplaces} records a corollary of the same identities at the prime
+$3$: one sequence of endpoints approximates $F^{*}(x)$ in $\R$ and a $3$-adic number
+$y_3\in\Z_3$ at once, with the product of the two errors computed exactly.
 
 A word on scope. Everything here concerns \emph{real} numbers attached to mechanical
 words. The $2$-adic values $\Phi(v)$ are different numbers, in a different completion of
@@ -428,29 +431,31 @@ $\log_2 H_n=q_n+\log_2(1-3^{p_n}2^{-q_n})\in[q_n-\tfrac13,q_n]$. Hence
 $\log_2 V_n\in[q_n-\tfrac13,q_n]$ for $n$ even and $\log_2 V_n\in[q_n+\tfrac23,q_n+1]$ for
 $n$ odd, so $|\log_2 V_n-q_n|\le1$; for $n=0$, $V_0=H_0=1$ and $\log_2V_0=0=q_0-1$.
 
-For \eqref{eq:dsize}, write $\theta_m:=\log_2 H_m-q_m$, so that
-$\theta_m\in[-\tfrac13,0]$ for $m\ge1$ and $\theta_0=-1$, and
-$e:=\bigl(p_n+p_{n+1}-x(q_n+q_{n+1})\bigr)\lb$. Taking $\log_2$ in the definition
+For \eqref{eq:dsize}, write $\delta_m:=q_m-\log_2 H_m$, so that
+$\delta_m\in[0,\tfrac13]$ for $m\ge1$ and $\delta_0=1$, and put
+$E:=\bigl(p_n+p_{n+1}-x(q_n+q_{n+1})\bigr)\lb$. Taking $\log_2$ in the definition
 \eqref{eq:rn} of $d_n$ --- and keeping the $-1$ in the exponent of $3$, which contributes
-a term $-\lb$ ---
+a term $-\lb$ --- gives the exact identity
+\begin{equation}\label{eq:dexact}
+  \log_2 d_n=(p_n+p_{n+1}-1)\lb-1-\log_2 H_n-\log_2 H_{n+1},
+\end{equation}
+and therefore, because $x\lb=1-D$,
 \[
-  \log_2 d_n=(p_n+p_{n+1}-1)\lb-1-\log_2 H_n-\log_2 H_{n+1}
-            =-D\,(q_n+q_{n+1})+e-\lb-1-\theta_n-\theta_{n+1},
+  \log_2 d_n+D\,(q_n+q_{n+1})=-1-\lb+\delta_n+\delta_{n+1}+E .
 \]
-because $x\lb=1-D$. Since $|p_m-xq_m|<1/q_{m+1}$ we have
-$|e|\le\lb\,(1/q_{n+1}+1/q_{n+2})$.
+Since $|p_m-xq_m|<1/q_{m+1}$ we have $|E|\le\lb\,(1/q_{n+1}+1/q_{n+2})$, which for every
+$n\ge0$ is at most $\lb(\tfrac14+\tfrac1{17})<0.49<0.8$, by $q_1\ge4$ and $q_2\ge17$; and
+$\delta_n+\delta_{n+1}\in[0,\tfrac43]$ for every $n\ge0$, the upper end coming from
+$\delta_0=1$. Hence the right-hand side lies in
+$[-1-\lb-0.8,\;-1-\lb+\tfrac43+0.8]\subset[-3.39,-0.45]$, so \eqref{eq:dsize} holds, for
+$n=0$ as well as for $n\ge1$.
 
-For $n\ge1$: $q_{n+1}\ge17$ and $q_{n+2}\ge72$, so $|e|\le\lb(\tfrac1{17}+\tfrac1{72})<0.12$,
-while $-\theta_n-\theta_{n+1}\in[0,\tfrac23]$. Hence
-$e-\lb-1-\theta_n-\theta_{n+1}\in[-0.12-\lb-1,\;0.12-\lb-1+\tfrac23]\subset[-2.71,-1.79]$.
-
-For $n=0$: $\theta_0=-1$, so the quantity is $e-\lb-\theta_1$ with
-$|e|\le\lb(\tfrac14+\tfrac1{17})<0.49$ and $-\theta_1\in[0,\tfrac13]$, hence it lies in
-$[-2.08,-0.76]$.
-
-In both cases its modulus is below $\tfrac{11}{4}$, so \eqref{eq:dsize} holds with room to
-spare; we state it with $\tfrac72$ because that is the constant carried through
-Proposition~\ref{prop:cubic}.
+Separating the two cases sharpens this: for $n\ge1$ one has $q_{n+1}\ge17$ and
+$q_{n+2}\ge72$, so $|E|\le\lb(\tfrac1{17}+\tfrac1{72})<0.12$ and
+$\delta_n+\delta_{n+1}\in[0,\tfrac23]$, putting the quantity in $[-2.71,-1.79]$; for
+$n=0$ it is $E-\lb+\delta_1\in[-2.08,-0.76]$. In both cases its modulus is below
+$\tfrac{11}{4}$. We state \eqref{eq:dsize} with $\tfrac72$ because that is the constant
+carried through Proposition~\ref{prop:cubic}.
 \end{proof}
 
 \begin{lemma}[the ratio identity]\label{lem:ratio}
@@ -1003,6 +1008,140 @@ particular the upper bound $1+\lambda/(\tau-1)$ is attained only if some gap con
 exactly one omitted convergent, that is, only if a partial quotient of $y$ equals exactly
 $3^{\,p_n+p_{n+1}-1}$.
 
+\appendix
+\section{The same rational approximants at the real and \texorpdfstring{$3$}{3}-adic places}
+\label{app:twoplaces}
+
+Keep the hypotheses and notation of \S\ref{sec:onesided}. Thus $x=[0;a_1,a_2,\dots]$ with
+$a_i\ge4$, its convergents are $p_n/q_n$, and $r_n=P'_n/V_n$ are the corrected, reduced
+endpoints of \eqref{eq:rn}. The series for $y_\infty:=F^{*}(x)$ of
+Lemma~\ref{lem:seriesFs} also converges in $\Z_3$, because $2$ is a unit there. Denote
+that second sum by
+\begin{equation}\label{eq:y3}
+  y_3:=\sum_{j\ge1}3^{\,j-1}2^{-\lceil j/x\rceil}\quad\text{in }\Z_3,
+  \qquad|3|_3=1/3 ;
+\end{equation}
+each term has $3$-adic valuation exactly $j-1$. It is a different number from
+$y_\infty$, in a different completion of $\Q$; the two are values of one formal series at
+two places. The determinant of L\'opez and Stoll --- their (20), reproduced in
+\eqref{eq:LS2021} --- determines how closely one and the same rational endpoint
+approximates the two sums.
+
+\begin{proposition}\label{prop:twoplaces}
+Put $M_n:=p_n+p_{n+1}-1$. For every $n\ge0$,
+\begin{equation}\label{eq:v3r}
+  v_3\bigl(y_3-r_n\bigr)=M_n ,
+\end{equation}
+and for consecutive endpoints one has the exact identity
+\begin{equation}\label{eq:exactprod}
+  V_nV_{n+1}\,\bigl|r_{n+1}-r_n\bigr|\,\bigl|r_{n+1}-r_n\bigr|_3=1 ,
+\end{equation}
+while at the two limits
+\begin{equation}\label{eq:limprod}
+  \lim_{n\to\infty}V_nV_{n+1}\,\bigl|y_\infty-r_n\bigr|\,\bigl|y_3-r_n\bigr|_3=1 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:LS2021}, $r_{n+1}-r_n=(-1)^{n}3^{M_n}/(V_nV_{n+1})$, and $3\nmid V_n$ by
+Proposition~\ref{prop:red}; so $r_n\in\Z_3$, $|r_{n+1}-r_n|_3=3^{-M_n}$, and
+\eqref{eq:exactprod} is immediate on multiplying the three factors. The valuations $M_n$
+increase strictly to infinity, since $M_{n+1}-M_n=p_{n+2}-p_n=a_{n+2}p_{n+1}>0$. The
+endpoints therefore have a $3$-adic limit, and in an ultrametric series with strictly
+increasing valuations the first increment in the tail determines the valuation of the
+error exactly, which gives \eqref{eq:v3r} for that limit.
+
+To identify the limit, fix $J\ge1$ and take $n$ even with $p_n\ge J$. Formula
+\eqref{eq:Fsrat} writes $r_n$ --- which for even $n$ is the bare value
+$F^{*}(p_n/q_n)$ --- as
+\[
+  \frac{\sum_{j=1}^{p_n}3^{\,j-1}2^{-\lceil jq_n/p_n\rceil}}{1-3^{p_n}2^{-q_n}} ,
+\]
+an identity between rational numbers and hence valid in $\Q_3$. Its denominator is $1$
+modulo $3^{J}$, since $p_n\ge J$. For each fixed $j\ge1$ the number $j/x$ is irrational,
+so $\lceil jq_n/p_n\rceil=\lceil j/x\rceil$ for all large $n$, as in the proof of
+Lemma~\ref{lem:seriesFs}; choose $n$ beyond the finitely many exceptions for
+$1\le j\le J$. The terms with $j>J$ of either sum vanish modulo $3^{J}$. Hence
+$r_n\equiv y_3\pmod{3^{J}}$ for all large even $n$, and the $3$-adic limit of the
+endpoints is $y_3$.
+
+At the real place put $d_n=|r_{n+1}-r_n|$, which is the $d_n$ of \eqref{eq:rn}. By
+\eqref{eq:v3r} and \eqref{eq:exactprod}, $V_nV_{n+1}d_n|y_3-r_n|_3=1$ exactly;
+Proposition~\ref{prop:sign} bounds $|y_\infty-r_n|/d_n$ between $1-d_{n+1}/d_n$ and $1$;
+and by \eqref{eq:dsize}, $\log_2(d_{n+1}/d_n)=-D(q_{n+2}-q_n)+O(1)$ with
+$D=1-x\lb>0$, so $d_{n+1}/d_n\to0$. This proves \eqref{eq:limprod}.
+\end{proof}
+
+\begin{remark}\label{rem:split}
+In logarithmic form \eqref{eq:limprod} says that the two exponents of one endpoint add
+up: with $e_n$ as in Proposition~\ref{prop:en} and
+$f_n:=-\log|y_3-r_n|_3/\log V_n=M_n\log3/\log V_n$,
+\[
+  e_n+f_n=1+\frac{\log_2V_{n+1}}{\log_2V_n}+o(1)
+         =1+\frac{q_{n+1}}{q_n}+o\Bigl(1+\frac{q_{n+1}}{q_n}\Bigr),
+\]
+the real place taking the proportion $D$ of that sum and the place above $3$ the
+proportion $1-D=x\lb$, by Proposition~\ref{prop:en} and $M_n=x(q_n+q_{n+1})+O(1)$. Since
+$|\cdot|_3$ has no sides there is no parity split at $3$, and for the same reason
+\eqref{eq:v3r} yields only the lower bound $\mu_3(y_3)\ge(1-D)(1+\Lambda)$,
+$\Lambda:=\limsup_nq_{n+1}/q_n$, for the $3$-adic irrationality exponent: an equality
+would need an analogue of Proposition~\ref{prop:cubic} at the prime $3$, which we do not
+prove. One quantity $\Lambda$ nevertheless governs three places at once, by
+Theorem~\ref{thm:parity} and Corollary~\ref{cor:twoexp}:
+$\mu_{\R}(F^{*}(x))=D(1+\Lambda)$, $\mu_3(y_3)\ge(1-D)(1+\Lambda)$ and
+$\mu_2(\Phi(c_x))=1+\Lambda$.
+\end{remark}
+
+\begin{corollary}\label{cor:twoplaces}
+Let $x=[0;4,4,5,4,6,4,7,4,\dots]$ be the slope of Example~\ref{ex:main}. Then for every
+$M>0$ and all sufficiently large even $n$,
+\[
+  0<y_\infty-r_n<V_n^{-M},\qquad 0<\bigl|y_3-r_n\bigr|_3<V_n^{-M} .
+\]
+In particular $y_3$ is a $3$-adic Liouville number and is transcendental over $\Q$.
+\end{corollary}
+
+\begin{proof}
+Along even $n$ one has $q_{n+1}/q_n\to\infty$ (Example~\ref{ex:main}), so
+Proposition~\ref{prop:en} and the sign of Proposition~\ref{prop:sign} give the real
+inequality, with $y_\infty-r_n>0$ because $n$ is even. For the $3$-adic one,
+$-\log_2|y_3-r_n|_3=M_n\lb$ with $M_n=x(q_n+q_{n+1})+O(1)$, while
+$\log_2V_n=q_n+O(1)$ by Lemma~\ref{lem:sizes}; hence
+$-\log|y_3-r_n|_3/\log V_n=x\lb\,(1+q_{n+1}/q_n)+o(1+q_{n+1}/q_n)\to\infty$. The ordinary
+rational height $\max(|P'_n|,V_n)$ is comparable to $V_n$, since $(r_n)$ is bounded in
+$\R$.
+
+Suppose a nonzero $f\in\Z[X]$ of degree $d$ vanished at $y_3$. Since $r_n\to y_3$ in
+$\Z_3$ and $f$ has finitely many roots, the integers $N_n:=V_n^{d}f(r_n)$ are eventually
+nonzero, and $|N_n|\ll_f V_n^{d}$ by the previous sentence. As $f$ has integer
+coefficients it is $1$-Lipschitz on $\Z_3$, so
+$|N_n|_3=|f(r_n)|_3=|f(r_n)-f(y_3)|_3\le|y_3-r_n|_3$. Taking $M>d$ above therefore gives
+$|N_n|\,|N_n|_3<V_n^{d}\cdot V_n^{-M}\cdot O(1)<1$ for $n$ large, contradicting
+$|N_n|\,|N_n|_3\ge1$ for a nonzero integer.
+\end{proof}
+
+\begin{remark}[scope]\label{rem:threescope}
+Corollary~\ref{cor:twoplaces} is a Liouville-type argument and needs
+$q_{n+1}/q_n\to\infty$, hence unbounded partial quotients. For $x$ of bounded type it
+gives only the finite lower bound of Remark~\ref{rem:split}, and the transcendence of
+$y_3$ is left open here --- the reverse of the situation in $\R$, where
+Corollary~\ref{cor:transc} gives transcendence of $F^{*}(x)$ at \emph{every} irrational
+$x\in(0,c)$; no $p$-adic analogue of that input is invoked above. Nothing in this appendix
+bears on Question~\ref{q:three}, which concerns a slope of bounded type, nor on the value
+$\mu_+(F^{*}(x))=5D$ of Example~\ref{ex:main}, which is a statement at the real place
+alone.
+\end{remark}
+
+\noindent
+\emph{Credits.} The determinant and the alternating expansion \eqref{eq:LS2021} are
+\cite[(20),(21)]{LS09}, and the rational identity \eqref{eq:Fsrat} rests on their
+\eqref{eq:L14}; everything above is those identities read at the prime $3$, so the result
+is stated as a corollary of \S\ref{sec:identities}--\S\ref{sec:onesided} and we leave
+priority open. The question of what the expansion does at a non-archimedean place was
+suggested by the simultaneous-approximation bounds of \cite{OAItensor}, which limit how
+accurately an algebraic tensor can be approximated at an archimedean place and at places
+above a fixed prime at once; nothing from \cite{OAItensor} is used here.
+
 \section*{Verification}
 
 The numerical assertions above are reproduced by three standard-library Python~3 scripts.
@@ -1027,14 +1166,24 @@ script & covers & checks\\
 \code{verify\_identities.py} & \S\ref{sec:identities}: Theorems~\ref{thm:A}--\ref{thm:B}, hypotheses & 42\,559\\
 \code{verify\_exponents.py} & \S\ref{sec:onesided}: endpoints, signs, exponents, tables & 329\\
 \code{verify\_reflection.py} & \S\ref{ss:BB}: \eqref{eq:BBid}, the sides, \cite[(1.5)]{BB93} & 87\,972\\
+\code{verify\_two\_places.py} & Lemma~\ref{lem:sizes} and Appendix~\ref{app:twoplaces} & 310\\
 \hline
 \end{tabular}
 \end{center}
 
+The fourth script tests Appendix~\ref{app:twoplaces} without using any of it: it
+recomputes $y_3$ modulo $3^{700}$ from the ceiling series \eqref{eq:y3} with every ceiling
+certified by the rational bracket for $x$, recomputes the endpoints from their own
+formulas \eqref{eq:rn}, and compares the two; it checks \eqref{eq:v3r} at both parities of
+$n$, the exact identity \eqref{eq:exactprod}, and \eqref{eq:limprod} with
+$|F^{*}(x)-r_n|$ enclosed from the defining series alone. It also rebuilds the enclosure
+\eqref{eq:dsize} as an exact rational interval out of the ranges used in the proof of
+Lemma~\ref{lem:sizes}, for $n=0$ as well as $n\ge1$.
+
 \noindent
-Run them with \code{sh scripts/run\_all.sh}; the middle script accepts \code{--deep}, which
-raises the precision ceiling until every containment closes (\code{331/331} checks, no
-inconclusive brackets). Source, this PDF and the scripts are at
+Run them with \code{sh scripts/run\_all.sh}. The second and fourth scripts accept
+\code{--deep}, which raises the precision ceiling until every containment closes
+(\code{331/331} and \code{317/317} checks respectively, no inconclusive brackets). Source, this PDF and the scripts are at
 \begin{center}\small
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{github.com/innerlightr-wq/collatz-two-block-occupation}}\\
 \href{https://github.com/innerlightr-wq/collatz-two-block-occupation/tree/main/notes/lopez-stoll-staircases}{\texttt{/tree/main/notes/lopez-stoll-staircases}}
@@ -1106,6 +1255,13 @@ arXiv:2101.12747 (2021).
 J.~H.~Loxton and A.~J.~van der Poorten,
 \emph{Arithmetic properties of certain functions in several variables III},
 Bull.\ Austral.\ Math.\ Soc.\ \textbf{16} (1977), 15--47.
+
+\bibitem{OAItensor}
+OpenAI,
+\emph{Arithmetic tensor geometry},
+OpenAI Math Release preprint, dated 9 December 2026;
+\href{https://github.com/openai/math}{\texttt{github.com/openai/math}}.
+Cited in Appendix~\ref{app:twoplaces} for motivation only.
 
 \bibitem{Mahler29}
 K.~Mahler,

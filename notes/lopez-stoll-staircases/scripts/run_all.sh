@@ -6,5 +6,6 @@ cd "$(dirname "$0")"
 python3 verify_identities.py
 python3 verify_exponents.py
 python3 verify_reflection.py
+python3 verify_two_places.py
 echo
-echo "All three verifiers passed."
+echo "All four verifiers passed."
